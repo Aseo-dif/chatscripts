@@ -1,0 +1,553 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Строки інтерфейсу ChatScripts. Нейтральна мова — українська. Інші мови: Strings.ru.resx, Strings.en.resx з тими самими ключами. -->
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="App_Tagline" xml:space="preserve"><value>Скрипти для чатів</value></data>
+  <data name="Backup_Done" xml:space="preserve"><value>Резервну копію створено.</value></data>
+  <data name="Backup_Failed" xml:space="preserve"><value>Не вдалося створити резервну копію.</value></data>
+  <data name="Backup_Filter" xml:space="preserve"><value>Резервні копії ChatScripts (*.db)|*.db</value></data>
+  <data name="Backup_Invalid" xml:space="preserve"><value>Цей файл не є резервною копією ChatScripts або пошкоджений.</value></data>
+  <data name="Backup_Restored" xml:space="preserve"><value>Дані відновлено з резервної копії. Гарячі клавіші перереєстровано.</value></data>
+  <data name="Backup_RestoreFailed" xml:space="preserve"><value>Не вдалося відновити дані з резервної копії.</value></data>
+  <data name="Backup_RestoreMessage" xml:space="preserve"><value>Поточні шаблони, категорії та налаштування буде замінено даними з копії. Перед цим автоматично створиться копія поточного стану.</value></data>
+  <data name="Backup_RestoreOk" xml:space="preserve"><value>Відновити</value></data>
+  <data name="Backup_RestoreTitle" xml:space="preserve"><value>Відновити з резервної копії?</value></data>
+  <data name="Backup_Title" xml:space="preserve"><value>Резервна копія</value></data>
+  <data name="Backup_TooNew" xml:space="preserve"><value>Копію створено новішою версією ChatScripts. Оновіть програму, щоб відновити її.</value></data>
+  <data name="Category_AddTitle" xml:space="preserve"><value>Нова категорія</value></data>
+  <data name="Category_All" xml:space="preserve"><value>Усі шаблони</value></data>
+  <data name="Category_DuplicateName" xml:space="preserve"><value>Категорія з такою назвою вже існує.</value></data>
+  <data name="Category_EmptyName" xml:space="preserve"><value>Введіть назву категорії.</value></data>
+  <data name="Category_NameLabel" xml:space="preserve"><value>Назва категорії</value></data>
+  <data name="Category_NameTooLong" xml:space="preserve"><value>Назва задовга (максимум 100 символів).</value></data>
+  <data name="Category_None" xml:space="preserve"><value>Без категорії</value></data>
+  <data name="Category_RenameTitle" xml:space="preserve"><value>Перейменувати категорію</value></data>
+  <data name="CategoryDelete_EmptyMessage" xml:space="preserve"><value>Категорію «{0}» буде видалено.</value></data>
+  <data name="CategoryDelete_Keep" xml:space="preserve"><value>Залишити шаблони без категорії</value></data>
+  <data name="CategoryDelete_Message" xml:space="preserve"><value>У категорії «{0}» є {1}. Що з ними зробити?</value></data>
+  <data name="CategoryDelete_Move" xml:space="preserve"><value>Перемістити до іншої категорії:</value></data>
+  <data name="CategoryDelete_Title" xml:space="preserve"><value>Видалити категорію?</value></data>
+  <data name="Copy_Done" xml:space="preserve"><value>Текст шаблону скопійовано в буфер обміну.</value></data>
+  <data name="Count_Templates_One" xml:space="preserve"><value>{0} шаблон</value></data>
+  <data name="Count_Templates_Few" xml:space="preserve"><value>{0} шаблони</value></data>
+  <data name="Count_Templates_Many" xml:space="preserve"><value>{0} шаблонів</value></data>
+  <data name="Delete_Confirm" xml:space="preserve"><value>Видалити</value></data>
+  <data name="Delete_Message" xml:space="preserve"><value>Шаблон «{0}» буде видалено, а його гаряча клавіша звільниться.</value></data>
+  <data name="Delete_Title" xml:space="preserve"><value>Видалити шаблон?</value></data>
+  <data name="Dialog_Cancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Dialog_Done" xml:space="preserve"><value>Готово</value></data>
+  <data name="Dialog_Ok" xml:space="preserve"><value>Гаразд</value></data>
+  <data name="Dialog_Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Duplicate_Done" xml:space="preserve"><value>Копію шаблону створено.</value></data>
+  <data name="Duplicate_DoneNoHotkey" xml:space="preserve"><value>Копію створено без гарячої клавіші: одне сполучення не може належати двом шаблонам.</value></data>
+  <data name="Editor_Category" xml:space="preserve"><value>Категорія</value></data>
+  <data name="Editor_Chars_One" xml:space="preserve"><value>{0} символ</value></data>
+  <data name="Editor_Chars_Few" xml:space="preserve"><value>{0} символи</value></data>
+  <data name="Editor_Chars_Many" xml:space="preserve"><value>{0} символів</value></data>
+  <data name="Editor_ClearHotkey" xml:space="preserve"><value>Очистити</value></data>
+  <data name="Editor_ConfirmKeyMessage" xml:space="preserve"><value>Сполучення «{0}» не містить Ctrl, Alt або Win. Поки шаблон увімкнений, ця клавіша перестане друкувати свій символ у всіх програмах. Призначити все одно?</value></data>
+  <data name="Editor_ConfirmKeyOk" xml:space="preserve"><value>Призначити</value></data>
+  <data name="Editor_ConfirmKeyTitle" xml:space="preserve"><value>Клавіша без модифікаторів</value></data>
+  <data name="Editor_DiscardMessage" xml:space="preserve"><value>Зміни в шаблоні не збережено. Закрити без збереження?</value></data>
+  <data name="Editor_DiscardOk" xml:space="preserve"><value>Не зберігати</value></data>
+  <data name="Editor_DiscardTitle" xml:space="preserve"><value>Незбережені зміни</value></data>
+  <data name="Editor_DuplicateWhenEnabled" xml:space="preserve"><value>Це сполучення вже має шаблон «{0}». Увімкнути обидва одночасно не вийде.</value></data>
+  <data name="Editor_EditTitle" xml:space="preserve"><value>Редагування шаблону</value></data>
+  <data name="Editor_Enabled" xml:space="preserve"><value>Активний</value></data>
+  <data name="Editor_Hotkey" xml:space="preserve"><value>Гаряча клавіша</value></data>
+  <data name="Editor_HotkeyAvailable" xml:space="preserve"><value>Сполучення вільне: Windows дозволила його зареєструвати.</value></data>
+  <data name="Editor_HotkeyNone" xml:space="preserve"><value>Не призначено</value></data>
+  <data name="Editor_Lines_One" xml:space="preserve"><value>{0} рядок</value></data>
+  <data name="Editor_Lines_Few" xml:space="preserve"><value>{0} рядки</value></data>
+  <data name="Editor_Lines_Many" xml:space="preserve"><value>{0} рядків</value></data>
+  <data name="Editor_Name" xml:space="preserve"><value>Назва</value></data>
+  <data name="Editor_NamePlaceholder" xml:space="preserve"><value>Наприклад: Привітання</value></data>
+  <data name="Editor_NewTitle" xml:space="preserve"><value>Новий шаблон</value></data>
+  <data name="Editor_NoHotkeyHint" xml:space="preserve"><value>Без гарячої клавіші шаблон можна вставити через швидкий пошук.</value></data>
+  <data name="Editor_OldHotkeyKept" xml:space="preserve"><value>Попереднє сполучення {0} продовжує працювати.</value></data>
+  <data name="Editor_RecorderHint" xml:space="preserve"><value>Натисніть на поле, потім натисніть потрібне сполучення на клавіатурі. Esc — скасувати запис.</value></data>
+  <data name="Editor_Text" xml:space="preserve"><value>Текст</value></data>
+  <data name="Editor_TextPlaceholder" xml:space="preserve"><value>Текст, який буде вставлено в поле введення. Enter — новий рядок, Tab — табуляція.</value></data>
+  <data name="Empty_Button" xml:space="preserve"><value>Створити шаблон</value></data>
+  <data name="Empty_Text" xml:space="preserve"><value>Додайте готові відповіді, призначте їм гарячі клавіші — і вставляйте текст у будь-який чат одним натисканням.</value></data>
+  <data name="Empty_Title" xml:space="preserve"><value>Поки що немає шаблонів</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Сталася неочікувана помилка. Програма продовжує працювати; подробиці — у журналі.</value></data>
+  <data name="Export_Continue" xml:space="preserve"><value>Продовжити</value></data>
+  <data name="Export_Done_One" xml:space="preserve"><value>Експортовано {0} шаблон.</value></data>
+  <data name="Export_Done_Few" xml:space="preserve"><value>Експортовано {0} шаблони.</value></data>
+  <data name="Export_Done_Many" xml:space="preserve"><value>Експортовано {0} шаблонів.</value></data>
+  <data name="Export_Failed" xml:space="preserve"><value>Не вдалося зберегти файл.</value></data>
+  <data name="Export_Filter" xml:space="preserve"><value>Файли JSON (*.json)|*.json</value></data>
+  <data name="Export_Title" xml:space="preserve"><value>Експорт шаблонів</value></data>
+  <data name="Export_Warning" xml:space="preserve"><value>Файл експорту містить тексти всіх шаблонів у відкритому вигляді. Не передавайте його стороннім людям.</value></data>
+  <data name="Fatal_DataDir" xml:space="preserve"><value>Не вдалося створити папку даних: {0}</value></data>
+  <data name="Fatal_DbFailed" xml:space="preserve"><value>Не вдалося відкрити базу даних шаблонів: {0}</value></data>
+  <data name="Fatal_DbTooNew" xml:space="preserve"><value>Базу даних створено новішою версією ChatScripts. Оновіть програму.</value></data>
+  <data name="Header_Active" xml:space="preserve"><value>Гарячі клавіші активні</value></data>
+  <data name="Header_Failed_One" xml:space="preserve"><value>{0} клавіша не працює</value></data>
+  <data name="Header_Failed_Few" xml:space="preserve"><value>{0} клавіші не працюють</value></data>
+  <data name="Header_Failed_Many" xml:space="preserve"><value>{0} клавіш не працюють</value></data>
+  <data name="Header_Paused" xml:space="preserve"><value>Гарячі клавіші призупинено</value></data>
+  <data name="Header_Settings" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="Header_ToggleName" xml:space="preserve"><value>Глобальні гарячі клавіші</value></data>
+  <data name="Header_ToggleTooltip" xml:space="preserve"><value>Увімкнути або призупинити всі гарячі клавіші</value></data>
+  <data name="Hotkey_ErrorCode" xml:space="preserve"><value>Windows відмовила в реєстрації сполучення (код {0}).</value></data>
+  <data name="Hotkey_ErrorTaken" xml:space="preserve"><value>Сполучення зайняте іншою програмою або зарезервоване Windows.</value></data>
+  <data name="Import_Apply" xml:space="preserve"><value>Імпортувати</value></data>
+  <data name="Import_AssignMissing" xml:space="preserve"><value>Запишіть нове сполучення.</value></data>
+  <data name="Import_AssignPrompt" xml:space="preserve"><value>Записати сполучення</value></data>
+  <data name="Import_AssignTaken" xml:space="preserve"><value>Це сполучення теж зайняте.</value></data>
+  <data name="Import_BackupNote" xml:space="preserve"><value>Перед імпортом автоматично створюється резервна копія поточних даних.</value></data>
+  <data name="Import_ConflictDescription" xml:space="preserve"><value>Сполучення {0} уже використовує {1}.</value></data>
+  <data name="Import_Conflicts" xml:space="preserve"><value>КОНФЛІКТИ ГАРЯЧИХ КЛАВІШ</value></data>
+  <data name="Import_DatabaseFailed" xml:space="preserve"><value>Не вдалося записати дані. Нічого не змінено.</value></data>
+  <data name="Import_DeleteMessage_One" xml:space="preserve"><value>Щоб звільнити сполучення, буде видалено {0} наявний шаблон. Продовжити?</value></data>
+  <data name="Import_DeleteMessage_Few" xml:space="preserve"><value>Щоб звільнити сполучення, буде видалено {0} наявні шаблони. Продовжити?</value></data>
+  <data name="Import_DeleteMessage_Many" xml:space="preserve"><value>Щоб звільнити сполучення, буде видалено {0} наявних шаблонів. Продовжити?</value></data>
+  <data name="Import_DuplicateIds" xml:space="preserve"><value>ШАБЛОНИ, ЯКІ ВЖЕ Є В ПРОГРАМІ:</value></data>
+  <data name="Import_DuplicateIdsHint" xml:space="preserve"><value>У файлі є шаблони з тими самими ідентифікаторами, що й у вас (наприклад, після попереднього імпорту).</value></data>
+  <data name="Import_FileCategories_One" xml:space="preserve"><value>{0} категорія</value></data>
+  <data name="Import_FileCategories_Few" xml:space="preserve"><value>{0} категорії</value></data>
+  <data name="Import_FileCategories_Many" xml:space="preserve"><value>{0} категорій</value></data>
+  <data name="Import_FileEmpty" xml:space="preserve"><value>Файл порожній.</value></data>
+  <data name="Import_FileSummary_One" xml:space="preserve"><value>{0} шаблон</value></data>
+  <data name="Import_FileSummary_Few" xml:space="preserve"><value>{0} шаблони</value></data>
+  <data name="Import_FileSummary_Many" xml:space="preserve"><value>{0} шаблонів</value></data>
+  <data name="Import_FixErrors" xml:space="preserve"><value>Виправте позначені рядки.</value></data>
+  <data name="Import_IdCopy" xml:space="preserve"><value>Імпортувати як копії</value></data>
+  <data name="Import_IdReplace" xml:space="preserve"><value>Замінити наявні шаблонами з файлу</value></data>
+  <data name="Import_IdSkip" xml:space="preserve"><value>Пропустити</value></data>
+  <data name="Import_Invalid" xml:space="preserve"><value>ПРОПУЩЕНІ ЗАПИСИ (ПОМИЛКИ У ФАЙЛІ)</value></data>
+  <data name="Import_InvalidRow" xml:space="preserve"><value>Запис {0} («{1}»): {2}</value></data>
+  <data name="Import_MissingTemplates" xml:space="preserve"><value>У файлі немає списку шаблонів.</value></data>
+  <data name="Import_Mode" xml:space="preserve"><value>РЕЖИМ ІМПОРТУ</value></data>
+  <data name="Import_ModeMerge" xml:space="preserve"><value>Додати до наявних шаблонів</value></data>
+  <data name="Import_ModeReplace" xml:space="preserve"><value>Замінити всі шаблони й категорії</value></data>
+  <data name="Import_ModeReplaceHint" xml:space="preserve"><value>Поточні шаблони буде видалено (після підтвердження). Резервна копія створиться автоматично.</value></data>
+  <data name="Import_NothingValid" xml:space="preserve"><value>У файлі немає жодного коректного шаблону.</value></data>
+  <data name="Import_NotJson" xml:space="preserve"><value>Файл пошкоджений або не є JSON.</value></data>
+  <data name="Import_NotOurFile" xml:space="preserve"><value>Це не файл експорту ChatScripts.</value></data>
+  <data name="Import_OwnerExisting" xml:space="preserve"><value>шаблон «{0}»</value></data>
+  <data name="Import_OwnerImported" xml:space="preserve"><value>шаблон «{0}» з цього ж файлу</value></data>
+  <data name="Import_OwnerPalette" xml:space="preserve"><value>швидкий пошук</value></data>
+  <data name="Import_ReadFailed" xml:space="preserve"><value>Не вдалося прочитати файл.</value></data>
+  <data name="Import_ReplaceAllMessage_One" xml:space="preserve"><value>Ваш {0} шаблон і всі категорії буде замінено вмістом файлу. Продовжити?</value></data>
+  <data name="Import_ReplaceAllMessage_Few" xml:space="preserve"><value>Ваші {0} шаблони й усі категорії буде замінено вмістом файлу. Продовжити?</value></data>
+  <data name="Import_ReplaceAllMessage_Many" xml:space="preserve"><value>Ваші {0} шаблонів і всі категорії буде замінено вмістом файлу. Продовжити?</value></data>
+  <data name="Import_ReplaceAllOk" xml:space="preserve"><value>Замінити все</value></data>
+  <data name="Import_ReplaceAllTitle" xml:space="preserve"><value>Замінити всі шаблони?</value></data>
+  <data name="Import_ResolveAssign" xml:space="preserve"><value>Призначити інше сполучення</value></data>
+  <data name="Import_ResolveReplace" xml:space="preserve"><value>Замінити шаблон «{0}»</value></data>
+  <data name="Import_ResolveSkip" xml:space="preserve"><value>Не імпортувати</value></data>
+  <data name="Import_ResolveWithout" xml:space="preserve"><value>Імпортувати без гарячої клавіші</value></data>
+  <data name="Import_Title" xml:space="preserve"><value>Імпорт шаблонів</value></data>
+  <data name="Import_TooLarge" xml:space="preserve"><value>Файл завеликий (понад 64 МБ).</value></data>
+  <data name="Import_UnsupportedVersion" xml:space="preserve"><value>Файл створено новішою версією ChatScripts (формат {0}). Оновіть програму.</value></data>
+  <data name="ImportInvalid_NotAnObject" xml:space="preserve"><value>запис має неправильну структуру</value></data>
+  <data name="ImportInvalid_EmptyName" xml:space="preserve"><value>немає назви</value></data>
+  <data name="ImportInvalid_NameTooLong" xml:space="preserve"><value>назва довша за 200 символів</value></data>
+  <data name="ImportInvalid_MissingContent" xml:space="preserve"><value>немає тексту</value></data>
+  <data name="ImportInvalid_EmptyContent" xml:space="preserve"><value>порожній текст</value></data>
+  <data name="ImportInvalid_ContentTooLong" xml:space="preserve"><value>текст завеликий</value></data>
+  <data name="ImportInvalid_DuplicateId" xml:space="preserve"><value>ідентифікатор повторюється у файлі</value></data>
+  <data name="ImportSummary_Added_One" xml:space="preserve"><value>Додано {0} шаблон</value></data>
+  <data name="ImportSummary_Added_Few" xml:space="preserve"><value>Додано {0} шаблони</value></data>
+  <data name="ImportSummary_Added_Many" xml:space="preserve"><value>Додано {0} шаблонів</value></data>
+  <data name="ImportSummary_Categories_One" xml:space="preserve"><value>Створено {0} категорію</value></data>
+  <data name="ImportSummary_Categories_Few" xml:space="preserve"><value>Створено {0} категорії</value></data>
+  <data name="ImportSummary_Categories_Many" xml:space="preserve"><value>Створено {0} категорій</value></data>
+  <data name="ImportSummary_Deleted_One" xml:space="preserve"><value>Видалено {0} наявний шаблон</value></data>
+  <data name="ImportSummary_Deleted_Few" xml:space="preserve"><value>Видалено {0} наявні шаблони</value></data>
+  <data name="ImportSummary_Deleted_Many" xml:space="preserve"><value>Видалено {0} наявних шаблонів</value></data>
+  <data name="ImportSummary_Invalid_One" xml:space="preserve"><value>Пропущено через помилки у файлі: {0}</value></data>
+  <data name="ImportSummary_Invalid_Few" xml:space="preserve"><value>Пропущено через помилки у файлі: {0}</value></data>
+  <data name="ImportSummary_Invalid_Many" xml:space="preserve"><value>Пропущено через помилки у файлі: {0}</value></data>
+  <data name="ImportSummary_Replaced_One" xml:space="preserve"><value>Замінено {0} шаблон</value></data>
+  <data name="ImportSummary_Replaced_Few" xml:space="preserve"><value>Замінено {0} шаблони</value></data>
+  <data name="ImportSummary_Replaced_Many" xml:space="preserve"><value>Замінено {0} шаблонів</value></data>
+  <data name="ImportSummary_Skipped_One" xml:space="preserve"><value>Пропущено {0} шаблон</value></data>
+  <data name="ImportSummary_Skipped_Few" xml:space="preserve"><value>Пропущено {0} шаблони</value></data>
+  <data name="ImportSummary_Skipped_Many" xml:space="preserve"><value>Пропущено {0} шаблонів</value></data>
+  <data name="ImportSummary_WithoutHotkey_One" xml:space="preserve"><value>Без гарячої клавіші: {0}</value></data>
+  <data name="ImportSummary_WithoutHotkey_Few" xml:space="preserve"><value>Без гарячої клавіші: {0}</value></data>
+  <data name="ImportSummary_WithoutHotkey_Many" xml:space="preserve"><value>Без гарячої клавіші: {0}</value></data>
+  <data name="Insert_ClipboardBusy" xml:space="preserve"><value>Буфер обміну зайнятий іншою програмою. Спробуйте ще раз.</value></data>
+  <data name="Insert_ClipboardSetFailed" xml:space="preserve"><value>Не вдалося помістити текст у буфер обміну.</value></data>
+  <data name="Insert_ClipboardTooLarge" xml:space="preserve"><value>Вміст буфера обміну завеликий для збереження — після вставлення його не буде відновлено.</value></data>
+  <data name="Insert_Elevated" xml:space="preserve"><value>Вікно запущене від імені адміністратора — Windows не дозволяє вставляти в нього текст зі звичайної програми.</value></data>
+  <data name="Insert_EmptyText" xml:space="preserve"><value>Шаблон «{0}» порожній.</value></data>
+  <data name="Insert_ForegroundChanged" xml:space="preserve"><value>Активне вікно змінилося — вставлення скасовано.</value></data>
+  <data name="Insert_KeysNotReleased" xml:space="preserve"><value>Клавіші сполучення не відпущено — вставлення скасовано.</value></data>
+  <data name="Insert_NoWindow" xml:space="preserve"><value>Немає активного вікна для вставлення.</value></data>
+  <data name="Insert_OwnWindow" xml:space="preserve"><value>Спершу перейдіть у вікно, куди потрібно вставити текст, і поставте курсор у поле введення.</value></data>
+  <data name="Insert_QueueFull" xml:space="preserve"><value>Забагато натискань поспіль — зайві пропущено.</value></data>
+  <data name="Insert_RestoreFailed" xml:space="preserve"><value>Не вдалося повернути попередній вміст буфера обміну.</value></data>
+  <data name="Insert_SendInputFailed" xml:space="preserve"><value>Windows не прийняла команду вставлення.</value></data>
+  <data name="Insert_Sent" xml:space="preserve"><value>Команду вставлення надіслано: «{0}»</value></data>
+  <data name="Insert_SnapshotFailed" xml:space="preserve"><value>Не вдалося зберегти поточний вміст буфера обміну — вставлення скасовано, щоб нічого не втратити.</value></data>
+  <data name="Insert_TemplateDisabled" xml:space="preserve"><value>Шаблон «{0}» вимкнено.</value></data>
+  <data name="Insert_UnknownError" xml:space="preserve"><value>Не вдалося вставити текст.</value></data>
+  <data name="Issue_AltGr" xml:space="preserve"><value>Ctrl + Alt у польській та українській розкладках працює як AltGr (ą, ę, ł, ґ…). Таке сполучення може заважати набору цих літер.</value></data>
+  <data name="Issue_EssentialKey" xml:space="preserve"><value>Без Ctrl, Alt або Win цю клавішу призначити не можна — вона потрібна для звичайного набору тексту.</value></data>
+  <data name="Issue_KnownShortcut" xml:space="preserve"><value>Зазвичай це сполучення означає «{0}» — у браузерах і програмах ця дія перестане працювати.</value></data>
+  <data name="Issue_Malformed" xml:space="preserve"><value>Некоректне сполучення.</value></data>
+  <data name="Issue_PasteShortcut" xml:space="preserve"><value>Ctrl + V програма використовує сама для вставлення — призначити його не можна.</value></data>
+  <data name="Issue_ReservedBySystem" xml:space="preserve"><value>Це сполучення зарезервоване Windows.</value></data>
+  <data name="Issue_ReservedForDebugger" xml:space="preserve"><value>F12 без модифікаторів зарезервована Windows для налагоджувача.</value></data>
+  <data name="Issue_ShiftNumPad" xml:space="preserve"><value>При ввімкненому NumLock Windows перетворює Shift + NumPad на клавіші навігації — сполучення може не спрацьовувати.</value></data>
+  <data name="Issue_ShiftOnly" xml:space="preserve"><value>Shift + ця клавіша — це звичайний набір (наприклад, великі літери). Поки шаблон увімкнений, вона перестане друкувати.</value></data>
+  <data name="Issue_TypingKey" xml:space="preserve"><value>Клавіша без Ctrl, Alt або Win перестане друкувати у всіх програмах, поки шаблон увімкнений.</value></data>
+  <data name="Issue_UnsupportedKey" xml:space="preserve"><value>Цю клавішу не можна призначити.</value></data>
+  <data name="Issue_WinKey" xml:space="preserve"><value>Більшість сполучень з Win зайнята Windows — перевірте статус реєстрації.</value></data>
+  <data name="Item_EnabledTooltip" xml:space="preserve"><value>Шаблон увімкнено</value></data>
+  <data name="Item_More" xml:space="preserve"><value>Інші дії</value></data>
+  <data name="Item_NoHotkey" xml:space="preserve"><value>Без клавіші</value></data>
+  <data name="Item_Usage_One" xml:space="preserve"><value>вставлено {0} раз</value></data>
+  <data name="Item_Usage_Few" xml:space="preserve"><value>вставлено {0} рази</value></data>
+  <data name="Item_Usage_Many" xml:space="preserve"><value>вставлено {0} разів</value></data>
+  <data name="List_Count_One" xml:space="preserve"><value>{0} шаблон</value></data>
+  <data name="List_Count_Few" xml:space="preserve"><value>{0} шаблони</value></data>
+  <data name="List_Count_Many" xml:space="preserve"><value>{0} шаблонів</value></data>
+  <data name="Main_ListName" xml:space="preserve"><value>Шаблони</value></data>
+  <data name="Main_NewTemplate" xml:space="preserve"><value>Новий шаблон</value></data>
+  <data name="Menu_CopyText" xml:space="preserve"><value>Копіювати текст</value></data>
+  <data name="Menu_Delete" xml:space="preserve"><value>Видалити</value></data>
+  <data name="Menu_Disable" xml:space="preserve"><value>Вимкнути</value></data>
+  <data name="Menu_Duplicate" xml:space="preserve"><value>Дублювати</value></data>
+  <data name="Menu_Edit" xml:space="preserve"><value>Редагувати</value></data>
+  <data name="Menu_Enable" xml:space="preserve"><value>Увімкнути</value></data>
+  <data name="Menu_MoveDown" xml:space="preserve"><value>Нижче</value></data>
+  <data name="Menu_MoveToCategory" xml:space="preserve"><value>Перемістити до категорії</value></data>
+  <data name="Menu_MoveUp" xml:space="preserve"><value>Вище</value></data>
+  <data name="Menu_Rename" xml:space="preserve"><value>Перейменувати</value></data>
+  <data name="Menu_Retry" xml:space="preserve"><value>Повторити реєстрацію клавіш</value></data>
+  <data name="NoResults_Text" xml:space="preserve"><value>Спробуйте інший запит або іншу категорію.</value></data>
+  <data name="NoResults_Title" xml:space="preserve"><value>Нічого не знайдено</value></data>
+  <data name="Palette_FocusFailed" xml:space="preserve"><value>Не вдалося повернутися у вікно, з якого відкрито пошук.</value></data>
+  <data name="Palette_Hint" xml:space="preserve"><value>Enter — вставити · Ctrl+1…9 — вставити за номером · ↑↓ — вибір · ☆ — закріпити вгорі · Esc — закрити</value></data>
+  <data name="Palette_Placeholder" xml:space="preserve"><value>Пошук шаблону за назвою або текстом…</value></data>
+  <data name="Palette_Title" xml:space="preserve"><value>Швидкий пошук</value></data>
+  <data name="Recorder_Empty" xml:space="preserve"><value>Не призначено</value></data>
+  <data name="Recorder_Prompt" xml:space="preserve"><value>Натисніть сполучення…</value></data>
+  <data name="Reorder_NotAvailable" xml:space="preserve"><value>Змінювати порядок можна в режимі «Мій порядок» без пошукового запиту.</value></data>
+  <data name="Retry_NothingRecovered" xml:space="preserve"><value>Нічого не змінилося: сполучення досі зайняті.</value></data>
+  <data name="Retry_Paused" xml:space="preserve"><value>Гарячі клавіші призупинено — спершу увімкніть їх.</value></data>
+  <data name="Retry_Recovered" xml:space="preserve"><value>Відновлено гарячих клавіш: {0}.</value></data>
+  <data name="Save_ContentTooLong" xml:space="preserve"><value>Текст завеликий.</value></data>
+  <data name="Save_Database" xml:space="preserve"><value>Не вдалося зберегти зміни в базі даних.</value></data>
+  <data name="Save_DuplicateHotkey" xml:space="preserve"><value>Це сполучення вже призначене шаблону «{0}».</value></data>
+  <data name="Save_DuplicateHotkeyUnknown" xml:space="preserve"><value>Це сполучення вже використовується в ChatScripts.</value></data>
+  <data name="Save_EmptyContent" xml:space="preserve"><value>Введіть текст шаблону.</value></data>
+  <data name="Save_EmptyName" xml:space="preserve"><value>Введіть назву шаблону.</value></data>
+  <data name="Save_InvalidHotkey" xml:space="preserve"><value>Це сполучення не можна призначити.</value></data>
+  <data name="Save_NameTooLong" xml:space="preserve"><value>Назва задовга (максимум 200 символів).</value></data>
+  <data name="Save_NotFound" xml:space="preserve"><value>Шаблон не знайдено — можливо, його видалено.</value></data>
+  <data name="Save_PaletteConflict" xml:space="preserve"><value>Це сполучення призначене швидкому пошуку.</value></data>
+  <data name="Save_RegistrationFailed" xml:space="preserve"><value>Не вдалося зареєструвати сполучення: {0}</value></data>
+  <data name="Search_Clear" xml:space="preserve"><value>Очистити пошук</value></data>
+  <data name="Search_Name" xml:space="preserve"><value>Пошук шаблонів</value></data>
+  <data name="Search_Placeholder" xml:space="preserve"><value>Пошук за назвою, текстом або клавішею (Ctrl+F)</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>ПРО ПРОГРАМУ</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>ОФОРМЛЕННЯ</value></data>
+  <data name="Settings_Autostart" xml:space="preserve"><value>Запускати під час входу в Windows</value></data>
+  <data name="Settings_AutostartBlocked" xml:space="preserve"><value>Автозапуск вимкнено в Диспетчері завдань → «Автозавантаження». Увімкніть його там або перемкніть цей перемикач ще раз.</value></data>
+  <data name="Settings_AutostartFailed" xml:space="preserve"><value>Не вдалося змінити автозапуск.</value></data>
+  <data name="Settings_AutostartHint" xml:space="preserve"><value>Програма стартує у фоні разом із Windows.</value></data>
+  <data name="Settings_Backup" xml:space="preserve"><value>Створити резервну копію…</value></data>
+  <data name="Settings_BackupHint" xml:space="preserve"><value>Повна копія бази (шаблони, категорії, налаштування). Автоматичні копії робляться щодня й перед імпортом.</value></data>
+  <data name="Settings_CloseToTray" xml:space="preserve"><value>Хрестик згортає вікно в трей</value></data>
+  <data name="Settings_CloseToTrayHint" xml:space="preserve"><value>Гарячі клавіші продовжують працювати. Повністю вийти — через меню значка в треї.</value></data>
+  <data name="Settings_Data" xml:space="preserve"><value>ДАНІ</value></data>
+  <data name="Settings_DataPath" xml:space="preserve"><value>Папка даних:</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>Експорт у JSON…</value></data>
+  <data name="Settings_ExportHint" xml:space="preserve"><value>Файл експорту містить тексти шаблонів у відкритому вигляді.</value></data>
+  <data name="Settings_General" xml:space="preserve"><value>ЗАГАЛЬНІ</value></data>
+  <data name="Settings_Hotkeys" xml:space="preserve"><value>ГАРЯЧІ КЛАВІШІ</value></data>
+  <data name="Settings_HotkeysEnabled" xml:space="preserve"><value>Глобальні гарячі клавіші ввімкнено</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>Імпорт з JSON…</value></data>
+  <data name="Settings_Insertion" xml:space="preserve"><value>ВСТАВЛЕННЯ</value></data>
+  <data name="Settings_Ms" xml:space="preserve"><value>мс</value></data>
+  <data name="Settings_Notifications" xml:space="preserve"><value>СПОВІЩЕННЯ</value></data>
+  <data name="Settings_NotifyErrors" xml:space="preserve"><value>Повідомляти про помилки вставлення</value></data>
+  <data name="Settings_NotifySuccess" xml:space="preserve"><value>Повідомляти про кожне вставлення</value></data>
+  <data name="Settings_NotifySuccessHint" xml:space="preserve"><value>Зазвичай не потрібно — може відволікати.</value></data>
+  <data name="Settings_OpenData" xml:space="preserve"><value>Відкрити папку даних</value></data>
+  <data name="Settings_OpenLogs" xml:space="preserve"><value>Відкрити журнали</value></data>
+  <data name="Settings_Palette" xml:space="preserve"><value>Швидкий пошук шаблонів</value></data>
+  <data name="Settings_PaletteHint" xml:space="preserve"><value>Одне сполучення відкриває віконце пошуку: введіть кілька літер і натисніть Enter — текст вставиться туди, де стоїть курсор.</value></data>
+  <data name="Settings_PaletteNeedsModifier" xml:space="preserve"><value>Для швидкого пошуку оберіть сполучення з Ctrl, Alt або Win.</value></data>
+  <data name="Settings_PaletteOk" xml:space="preserve"><value>Швидкий пошук працює.</value></data>
+  <data name="Settings_PalettePaused" xml:space="preserve"><value>Сполучення збережено; запрацює, коли ввімкнете гарячі клавіші.</value></data>
+  <data name="Settings_PaletteReset" xml:space="preserve"><value>Типове (Ctrl + Shift + Space)</value></data>
+  <data name="Settings_PasteDelay" xml:space="preserve"><value>Затримка перед вставленням</value></data>
+  <data name="Settings_PasteDelayHint" xml:space="preserve"><value>Пауза між записом тексту в буфер і Ctrl + V (0–2000).</value></data>
+  <data name="Settings_PortableMark" xml:space="preserve"><value>(портативний режим)</value></data>
+  <data name="Settings_Privacy" xml:space="preserve"><value>Усе зберігається лише на цьому комп’ютері. Програма не надсилає дані в інтернет, не записує натискання клавіш і не зберігає вміст буфера обміну.</value></data>
+  <data name="Settings_Restore" xml:space="preserve"><value>Відновити з копії…</value></data>
+  <data name="Settings_RestoreClipboard" xml:space="preserve"><value>Відновлювати попередній вміст буфера обміну</value></data>
+  <data name="Settings_RestoreClipboardHint" xml:space="preserve"><value>Після вставлення повертає те, що ви копіювали раніше (текст, зображення, файли).</value></data>
+  <data name="Settings_RestoreDelay" xml:space="preserve"><value>Затримка відновлення буфера</value></data>
+  <data name="Settings_RestoreDelayHint" xml:space="preserve"><value>Скільки чекати, поки програма-отримувач забере текст (100–10000). Збільште, якщо в повільних застосунках вставляється старий вміст.</value></data>
+  <data name="Settings_StartMinimized" xml:space="preserve"><value>Під час автозапуску одразу згортати в трей</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>ChatScripts, версія {0}</value></data>
+  <data name="Shortcut_SelectAll" xml:space="preserve"><value>Виділити все</value></data>
+  <data name="Shortcut_Copy" xml:space="preserve"><value>Копіювати</value></data>
+  <data name="Shortcut_Cut" xml:space="preserve"><value>Вирізати</value></data>
+  <data name="Shortcut_Undo" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="Shortcut_Redo" xml:space="preserve"><value>Повторити</value></data>
+  <data name="Shortcut_Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="Shortcut_Find" xml:space="preserve"><value>Пошук на сторінці</value></data>
+  <data name="Shortcut_Print" xml:space="preserve"><value>Друк</value></data>
+  <data name="Shortcut_NewTab" xml:space="preserve"><value>Нова вкладка</value></data>
+  <data name="Shortcut_CloseTab" xml:space="preserve"><value>Закрити вкладку</value></data>
+  <data name="Shortcut_NewWindow" xml:space="preserve"><value>Нове вікно</value></data>
+  <data name="Shortcut_Reload" xml:space="preserve"><value>Оновити сторінку</value></data>
+  <data name="Shortcut_AddressBar" xml:space="preserve"><value>Адресний рядок</value></data>
+  <data name="Shortcut_Bookmark" xml:space="preserve"><value>Додати закладку</value></data>
+  <data name="Shortcut_History" xml:space="preserve"><value>Історія</value></data>
+  <data name="Shortcut_Downloads" xml:space="preserve"><value>Завантаження</value></data>
+  <data name="Shortcut_SearchOrLink" xml:space="preserve"><value>Пошук / вставлення посилання</value></data>
+  <data name="Shortcut_Bold" xml:space="preserve"><value>Жирний шрифт</value></data>
+  <data name="Shortcut_Italic" xml:space="preserve"><value>Курсив</value></data>
+  <data name="Shortcut_Underline" xml:space="preserve"><value>Підкреслення</value></data>
+  <data name="Shortcut_SwitchTab" xml:space="preserve"><value>Перемикання вкладок</value></data>
+  <data name="Shortcut_ReopenTab" xml:space="preserve"><value>Відновити закриту вкладку</value></data>
+  <data name="Shortcut_Incognito" xml:space="preserve"><value>Вікно інкогніто</value></data>
+  <data name="Shortcut_PastePlain" xml:space="preserve"><value>Вставити без форматування</value></data>
+  <data name="Shortcut_Paste" xml:space="preserve"><value>Вставити</value></data>
+  <data name="Shortcut_SendMessage" xml:space="preserve"><value>Надіслати повідомлення</value></data>
+  <data name="Shortcut_DevTools" xml:space="preserve"><value>Інструменти розробника</value></data>
+  <data name="Shortcut_ClearBrowsingData" xml:space="preserve"><value>Очистити історію</value></data>
+  <data name="Shortcut_BookmarksBar" xml:space="preserve"><value>Закладки</value></data>
+  <data name="Shortcut_InputLanguage" xml:space="preserve"><value>Перемикання мови / IME</value></data>
+  <data name="Shortcut_WindowMenu" xml:space="preserve"><value>Системне меню вікна</value></data>
+  <data name="Shortcut_Zoom" xml:space="preserve"><value>Масштаб</value></data>
+  <data name="Shortcut_Help" xml:space="preserve"><value>Довідка</value></data>
+  <data name="Shortcut_CaretBrowsing" xml:space="preserve"><value>Режим каретки</value></data>
+  <data name="Shortcut_FullScreen" xml:space="preserve"><value>Повноекранний режим</value></data>
+  <data name="Shortcut_Navigation" xml:space="preserve"><value>Назад / вперед у браузері</value></data>
+  <data name="Shortcut_ClipboardHistory" xml:space="preserve"><value>Журнал буфера обміну</value></data>
+  <data name="Shortcut_EmojiPanel" xml:space="preserve"><value>Панель емодзі</value></data>
+  <data name="Shortcut_Screenshot" xml:space="preserve"><value>Знімок екрана</value></data>
+  <data name="Shortcut_TextNavigation" xml:space="preserve"><value>Переміщення по тексту</value></data>
+  <data name="Sidebar_AddCategory" xml:space="preserve"><value>Додати категорію</value></data>
+  <data name="Sidebar_Categories" xml:space="preserve"><value>КАТЕГОРІЇ</value></data>
+  <data name="Snackbar_Close" xml:space="preserve"><value>Закрити сповіщення</value></data>
+  <data name="Sort_Manual" xml:space="preserve"><value>Мій порядок</value></data>
+  <data name="Sort_Popularity" xml:space="preserve"><value>Найчастіші вгорі</value></data>
+  <data name="Sort_Tooltip" xml:space="preserve"><value>Сортування</value></data>
+  <data name="Startup_DbRecoveredFromBackup" xml:space="preserve"><value>База даних була пошкоджена — дані відновлено з останньої резервної копії.</value></data>
+  <data name="Startup_DbRecreated" xml:space="preserve"><value>База даних була пошкоджена й створена заново. Пошкоджений файл збережено в папці corrupt.</value></data>
+  <data name="Startup_HotkeysFailed_One" xml:space="preserve"><value>{0} гарячу клавішу не вдалося зареєструвати — сполучення зайняте іншою програмою.</value></data>
+  <data name="Startup_HotkeysFailed_Few" xml:space="preserve"><value>{0} гарячі клавіші не вдалося зареєструвати — сполучення зайняті іншими програмами.</value></data>
+  <data name="Startup_HotkeysFailed_Many" xml:space="preserve"><value>{0} гарячих клавіш не вдалося зареєструвати — сполучення зайняті іншими програмами.</value></data>
+  <data name="Status_Disabled" xml:space="preserve"><value>Вимкнено</value></data>
+  <data name="Status_DisabledHint" xml:space="preserve"><value>Шаблон вимкнено — гарячу клавішу звільнено.</value></data>
+  <data name="Status_Failed" xml:space="preserve"><value>Не працює</value></data>
+  <data name="Status_FailedHint" xml:space="preserve"><value>Змініть сполучення або повторіть реєстрацію через меню «⋯».</value></data>
+  <data name="Status_NoHotkey" xml:space="preserve"><value>Через пошук</value></data>
+  <data name="Status_NoHotkeyHint" xml:space="preserve"><value>Гарячу клавішу не призначено — шаблон доступний у швидкому пошуку.</value></data>
+  <data name="Status_Paused" xml:space="preserve"><value>Призупинено</value></data>
+  <data name="Status_PausedHint" xml:space="preserve"><value>Усі гарячі клавіші призупинено.</value></data>
+  <data name="Status_Registered" xml:space="preserve"><value>Працює</value></data>
+  <data name="Status_RegisteredHint" xml:space="preserve"><value>Сполучення зареєстровано в Windows.</value></data>
+  <data name="Template_CopySuffix" xml:space="preserve"><value> (копія)</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Темна</value></data>
+  <data name="Theme_Lavender" xml:space="preserve"><value>Фіолетова (м’яка)</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Світла</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Як у системі</value></data>
+  <data name="Tray_Exit" xml:space="preserve"><value>Вийти</value></data>
+  <data name="Tray_Open" xml:space="preserve"><value>Відкрити ChatScripts</value></data>
+  <data name="Tray_Pause" xml:space="preserve"><value>Призупинити гарячі клавіші</value></data>
+  <data name="Tray_Resume" xml:space="preserve"><value>Увімкнути гарячі клавіші</value></data>
+  <data name="Tray_Settings" xml:space="preserve"><value>Налаштування</value></data>
+  <data name="Tray_StillRunning" xml:space="preserve"><value>ChatScripts працює у фоні — гарячі клавіші активні. Відкрити вікно або вийти можна через значок у треї.</value></data>
+  <data name="Tray_TooltipActive" xml:space="preserve"><value>ChatScripts — гарячі клавіші активні</value></data>
+  <data name="Tray_TooltipPaused" xml:space="preserve"><value>ChatScripts — гарячі клавіші призупинено</value></data>
+  <data name="Category_Actions" xml:space="preserve"><value>Дії з категорією</value></data>
+  <data name="Emoji_GroupActivities" xml:space="preserve"><value>Дозвілля та спорт</value></data>
+  <data name="Emoji_GroupFlags" xml:space="preserve"><value>Прапори</value></data>
+  <data name="Emoji_GroupFood" xml:space="preserve"><value>Їжа та напої</value></data>
+  <data name="Emoji_GroupNature" xml:space="preserve"><value>Тварини та природа</value></data>
+  <data name="Emoji_GroupObjects" xml:space="preserve"><value>Предмети</value></data>
+  <data name="Emoji_GroupPeople" xml:space="preserve"><value>Люди та жести</value></data>
+  <data name="Emoji_GroupSmileys" xml:space="preserve"><value>Смайлики та емоції</value></data>
+  <data name="Emoji_GroupSymbols" xml:space="preserve"><value>Символи</value></data>
+  <data name="Emoji_GroupTravel" xml:space="preserve"><value>Подорожі та місця</value></data>
+  <data name="Emoji_Popular" xml:space="preserve"><value>Популярні в переписці</value></data>
+  <data name="Emoji_Recent" xml:space="preserve"><value>Нещодавні</value></data>
+  <data name="Emoji_RecentEmpty" xml:space="preserve"><value>Тут з’являться емодзі, які ви обирали останніми.</value></data>
+  <data name="Fill_Hint" xml:space="preserve"><value>Заповніть поля — текст вставиться туди, де стояв курсор. Enter — далі, Esc — скасувати.</value></data>
+  <data name="Fill_Insert" xml:space="preserve"><value>Вставити</value></data>
+  <data name="Format_Bold" xml:space="preserve"><value>Жирний</value></data>
+  <data name="Format_BoldLetter" xml:space="preserve"><value>Ж</value></data>
+  <data name="Format_BoldTip" xml:space="preserve"><value>Жирний (Ctrl+B)</value></data>
+  <data name="Format_Clear" xml:space="preserve"><value>Прибрати оформлення</value></data>
+  <data name="Format_ClearTip" xml:space="preserve"><value>Прибрати оформлення з виділеного (Ctrl+Space)</value></data>
+  <data name="Format_Code" xml:space="preserve"><value>Моноширинний</value></data>
+  <data name="Format_CodeTip" xml:space="preserve"><value>Моноширинний — для номерів, кодів, посилань (Ctrl+Shift+M)</value></data>
+  <data name="Format_Emoji" xml:space="preserve"><value>Емодзі</value></data>
+  <data name="Format_EmojiTip" xml:space="preserve"><value>Вставити емодзі (також Win+. — системна панель)</value></data>
+  <data name="Format_Italic" xml:space="preserve"><value>Курсив</value></data>
+  <data name="Format_ItalicLetter" xml:space="preserve"><value>К</value></data>
+  <data name="Format_ItalicTip" xml:space="preserve"><value>Курсив (Ctrl+I)</value></data>
+  <data name="Format_Strike" xml:space="preserve"><value>Закреслений</value></data>
+  <data name="Format_StrikeLetter" xml:space="preserve"><value>З</value></data>
+  <data name="Format_StrikeTip" xml:space="preserve"><value>Закреслений (Ctrl+Shift+X)</value></data>
+  <data name="Format_Underline" xml:space="preserve"><value>Підкреслений</value></data>
+  <data name="Format_UnderlineLetter" xml:space="preserve"><value>П</value></data>
+  <data name="Format_UnderlineTip" xml:space="preserve"><value>Підкреслений (Ctrl+U)</value></data>
+  <data name="Format_Variable" xml:space="preserve"><value>Змінна</value></data>
+  <data name="Format_VariableTip" xml:space="preserve"><value>Вставити змінну: привітання, дату, час, поле для введення або місце курсора</value></data>
+  <data name="Header_Guide" xml:space="preserve"><value>Інструкція</value></data>
+  <data name="Header_GuideTip" xml:space="preserve"><value>Як користуватися ChatScripts</value></data>
+  <data name="Settings_GreetingDay" xml:space="preserve"><value>День (12:00–18:00)</value></data>
+  <data name="Settings_GreetingEvening" xml:space="preserve"><value>Вечір (з 18:00)</value></data>
+  <data name="Settings_GreetingMorning" xml:space="preserve"><value>Ранок (5:00–12:00)</value></data>
+  <data name="Settings_Greetings" xml:space="preserve"><value>ПРИВІТАННЯ</value></data>
+  <data name="Settings_GreetingsHint" xml:space="preserve"><value>Цей текст підставляється замість {привітання} залежно від часу на комп’ютері.</value></data>
+  <data name="Var_Cursor" xml:space="preserve"><value>Місце курсора після вставлення</value></data>
+  <data name="Var_Date" xml:space="preserve"><value>Сьогоднішня дата</value></data>
+  <data name="Var_Greeting" xml:space="preserve"><value>Привітання за часом доби</value></data>
+  <data name="Var_Prompt" xml:space="preserve"><value>Поле для введення перед вставкою…</value></data>
+  <data name="Var_PromptDefault" xml:space="preserve"><value>Ім’я</value></data>
+  <data name="Var_PromptEmpty" xml:space="preserve"><value>Введіть назву поля.</value></data>
+  <data name="Var_PromptInvalid" xml:space="preserve"><value>Назва — до 40 символів, без фігурних дужок і переносів рядка.</value></data>
+  <data name="Var_PromptLabel" xml:space="preserve"><value>Як назвати поле? Цю назву ви побачите у віконці перед вставкою, наприклад «Ім’я» або «Номер замовлення».</value></data>
+  <data name="Var_PromptTitle" xml:space="preserve"><value>Поле для введення</value></data>
+  <data name="Var_Time" xml:space="preserve"><value>Поточний час</value></data>
+  <data name="Guide_Title" xml:space="preserve"><value>Інструкція</value></data>
+  <data name="Guide_Intro" xml:space="preserve"><value>ChatScripts вставляє готові тексти в будь-яке поле введення — у чат на сайті, CRM, пошту чи месенджер — за натисканням гарячої клавіші. Повідомлення ніколи не надсилається саме: ви завжди можете перевірити й доповнити текст перед відправкою.</value></data>
+  <data name="Guide_StartTitle" xml:space="preserve"><value>Швидкий старт</value></data>
+  <data name="Guide_StartBody" xml:space="preserve"><value>• Натисніть [[Новий шаблон]], введіть назву й текст.
+• Клацніть поле «Гаряча клавіша» й натисніть потрібне сполучення, наприклад [[Ctrl+Shift+1]]. Збережіть — [[Ctrl+S]].
+• Поставте курсор у поле повідомлення в браузері й натисніть це сполучення — текст з’явиться там, де стояв курсор.
+• Програма працює у фоні: вікно можна закрити хрестиком, значок залишиться в треї біля годинника.</value></data>
+  <data name="Guide_TemplateTitle" xml:space="preserve"><value>Шаблони та гарячі клавіші</value></data>
+  <data name="Guide_TemplateBody" xml:space="preserve"><value>• Найзручніші сполучення: [[Ctrl+Shift+цифра]], [[Ctrl+Shift+F1…F12]], [[Ctrl+NumPad 0…9]].
+• Програма одразу перевіряє сполучення: якщо воно зайняте іншим шаблоном, Windows чи браузером, ви побачите попередження ще до збереження.
+• Якщо нове сполучення не вдалося зареєструвати, старе продовжує працювати — нічого не зламається.
+• Текст шаблону редагується в редакторі з VS Code: [[Ctrl+F]] — пошук, [[Ctrl+H]] — заміна, [[Alt+↑]] / [[Alt+↓]] — перемістити рядок, [[Alt]] + клік — курсор у кількох місцях одразу, [[Ctrl+Z]] — скасувати. Змінні в тексті підсвічуються кольором.
+• Шаблон можна вимкнути перемикачем, не видаляючи: сполучення звільниться.
+• Подвійний клік по картці — редагувати. Правою кнопкою або [[⋯]] — дублювати, перемістити в категорію, видалити.
+• Шаблони в списку можна перетягувати мишкою, щоб змінити порядок. Сортування «Найчастіші вгорі» показує, які тексти ви вставляєте найчастіше.
+• Після вставлення програма повертає в буфер обміну те, що ви копіювали раніше.</value></data>
+  <data name="Guide_FormatTitle" xml:space="preserve"><value>Оформлення тексту</value></data>
+  <data name="Guide_FormatBody" xml:space="preserve"><value>Над текстом шаблону є панель оформлення. Виділіть слова й натисніть кнопку або сполучення клавіш:
+• [[Ж]] жирний — [[Ctrl+B]]
+• [[К]] курсив — [[Ctrl+I]]
+• [[П]] підкреслений — [[Ctrl+U]]
+• [[З]] закреслений — [[Ctrl+Shift+X]]
+• [[&lt;/&gt;]] моноширинний (для номерів замовлень, кодів, посилань) — [[Ctrl+Shift+M]]
+• Кнопка з гумкою або [[Ctrl+Space]] — прибрати оформлення з виділеного.
+
+Де оформлення збережеться: у чатах на сайтах і CRM з полем «як у Word» (є кнопки жирного/курсиву), у Gmail та більшості вебпошти. У простих полях без оформлення вставиться звичайний текст — без зірочок і тегів, просто без виділення.
+Шаблони без оформлення вставляються точно так само, як раніше.</value></data>
+  <data name="Guide_EmojiTitle" xml:space="preserve"><value>Емодзі</value></data>
+  <data name="Guide_EmojiBody" xml:space="preserve"><value>• Кнопка [[😊 Емодзі]] у редакторі відкриває вибір: «Нещодавні», «Популярні в переписці» та всі групи (смайлики, жести, предмети, прапори…).
+• Емодзі вставляється туди, де стоїть курсор у тексті шаблону.
+• Можна також скористатися системною панеллю Windows — [[Win+.]] (крапка).
+• У чат емодзі потрапляють такими ж, як у редакторі; як саме вони виглядатимуть, залежить від сайту чи месенджера.</value></data>
+  <data name="Guide_VariablesTitle" xml:space="preserve"><value>Змінні та ім’я клієнта</value></data>
+  <data name="Guide_VariablesBody" xml:space="preserve"><value>Змінні — це слова у фігурних дужках, які програма замінює в момент вставлення. Додати їх найпростіше кнопкою [[{ } Змінна]] у редакторі або просто наберіть [[{]] — з’явиться підказка зі списком.
+• [[{привітання}]] — «Доброго ранку», «Доброго дня» або «Доброго вечора» залежно від часу. Тексти можна змінити в Налаштуваннях.
+• [[{дата}]] — сьогоднішня дата, наприклад 23.12.2026.
+• [[{час}]] — поточний час, наприклад 14:05.
+• [[{?Ім’я}]] — поле для введення. Перед вставкою з’явиться віконце, де ви впишете ім’я клієнта (або номер замовлення — назва поля будь-яка). Одне й те саме поле можна використати в тексті кілька разів — питання буде одне.
+• [[{курсор}]] — після вставлення курсор стане в це місце, щоб одразу дописати потрібне.
+
+Приклад: «{привітання}, {?Ім’я}! Ваше замовлення №{курсор} вже в дорозі 🚚»</value></data>
+  <data name="Guide_PaletteTitle" xml:space="preserve"><value>Швидкий пошук</value></data>
+  <data name="Guide_PaletteBody" xml:space="preserve"><value>• Натисніть [[Ctrl+Shift+Space]] у будь-якій програмі — з’явиться рядок пошуку по всіх шаблонах.
+• Почніть вводити слово з назви чи тексту, стрілками виберіть шаблон і натисніть [[Enter]] — текст вставиться туди, де був курсор.
+• [[Ctrl+1]]…[[Ctrl+9]] — одразу вставити шаблон із цим номером (номери видно зліва в списку).
+• Праворуч показано повний текст вибраного шаблону — перед вставленням зручно переконатися, що це він.
+• Зірочка [[☆]] біля шаблону (у пошуку або в головному вікні) закріплює його вгорі списку пошуку. Закріпіть 5–9 найчастіших відповідей — і вони завжди будуть під [[Ctrl+1…9]].
+• [[Esc]] — закрити без вставлення.
+• Так можна користуватися навіть шаблонами без гарячої клавіші. Сполучення пошуку змінюється в Налаштуваннях.</value></data>
+  <data name="Guide_VariantsTitle" xml:space="preserve"><value>Варіанти та шаблон у шаблоні</value></data>
+  <data name="Guide_VariantsBody" xml:space="preserve"><value>Варіанти — щоб однакові відповіді не виглядали як від робота:
+• Напишіть кілька формулювань одного тексту й розділіть їх рядком [[{варіант}]] (меню [[{ } Змінна]] → «Новий варіант тексту»).
+• При кожній вставці береться наступний варіант по черзі: перший, другий, третій, знову перший…
+• У списку шаблонів такий шаблон позначений плашкою «3 варіанти».
+Шаблон у шаблоні — щоб не повторювати той самий текст у різних шаблонах:
+• [[{шаблон:Підпис}]] на місці вставки замінюється текстом шаблону «Підпис» (меню [[{ } Змінна]] → «Інший шаблон…» або наберіть [[{шаблон:]] — з’явиться список).
+• Змінили підпис в одному шаблоні — він оновився всюди, де використовується.
+• Якщо шаблон із такою назвою не знайдено, напис залишиться як є — так помилку легко помітити. Після перейменування шаблону виправте посилання.</value></data>
+  <data name="Guide_SpellingTitle" xml:space="preserve"><value>Перевірка орфографії</value></data>
+  <data name="Guide_SpellingBody" xml:space="preserve"><value>• Слова з помилками в редакторі шаблону підкреслюються червоною хвилястою лінією.
+• Правий клік по такому слову — варіанти виправлення, «Додати до словника» (більше не підкреслюватиметься) або «Пропустити».
+• Мови перевірки вибираються в Налаштуваннях → «Орфографія»: за замовчуванням українська й англійська. Слово вважається помилкою, лише якщо його не знає жоден словник з вибраних.
+• Змінні у фігурних дужках, посилання й адреси пошти не перевіряються.
+• Словники — це словники Windows. Якщо поруч із мовою написано «немає словника», додайте мову в Параметрах Windows → Час і мова → Мова та регіон.</value></data>
+  <data name="Guide_CategoriesTitle" xml:space="preserve"><value>Категорії</value></data>
+  <data name="Guide_CategoriesBody" xml:space="preserve"><value>• [[+]] біля заголовка «Категорії» — нова категорія.
+• Наведіть на категорію й натисніть [[⋯]] (або правою кнопкою): перейменувати, вгору, вниз, видалити.
+• Порядок категорій можна змінити, перетягнувши їх мишкою.
+• Клавіші, коли категорія виділена: [[F2]] — перейменувати, [[Delete]] — видалити, [[Alt+↑]] / [[Alt+↓]] — перемістити.
+• Під час видалення програма запитає, що зробити з шаблонами: перенести в іншу категорію чи залишити без категорії. Самі шаблони не видаляються.
+• Щоб перенести шаблон у категорію, перетягніть його картку на назву категорії.</value></data>
+  <data name="Guide_TrayTitle" xml:space="preserve"><value>Трей, пауза, автозапуск</value></data>
+  <data name="Guide_TrayBody" xml:space="preserve"><value>• Значок у треї показує стан: під час паузи він змінюється, а підказка над ним пише «призупинено».
+• Пауза (у верхній частині вікна або в меню значка) звільняє всі сполучення — зручно, якщо вони заважають в іншій програмі.
+• Автозапуск з Windows вмикається в Налаштуваннях; програма стартує тихо, у треї.
+• Повністю закрити програму — пункт [[Вийти]] в меню значка в треї.</value></data>
+  <data name="Guide_DataTitle" xml:space="preserve"><value>Дані та резервні копії</value></data>
+  <data name="Guide_DataBody" xml:space="preserve"><value>• Усе зберігається на цьому комп’ютері автоматично, кнопки «Зберегти все» немає.
+• Раз на добу програма робить резервну копію бази. Відновити її можна в Налаштуваннях → «Дані» → [[Відновити з копії…]].
+• Експорт у файл JSON — щоб перенести шаблони на інший комп’ютер чи передати колезі. Імпорт покаже, що додасться, і запитає, як бути зі збігами сполучень.
+• У файлі експорту тексти зберігаються у відкритому вигляді — не надсилайте його стороннім.</value></data>
+  <data name="Guide_TipsTitle" xml:space="preserve"><value>Поради та питання</value></data>
+  <data name="Guide_TipsBody" xml:space="preserve"><value>• Нічого не вставилося? Перевірте, що курсор стоїть у полі введення і що гарячі клавіші не на паузі.
+• Програма, запущена «від імені адміністратора», не приймає вставлення від звичайних програм — ChatScripts про це повідомить.
+• Повільний сайт вставляє старий вміст буфера замість шаблону? Збільште «Затримку відновлення буфера» в Налаштуваннях (наприклад, до 1000 мс).
+• Якщо швидко натиснути кілька шаблонів поспіль, вони вставляться по черзі з паузою близько пів секунди — так жоден не загубиться.
+• Сполучення Ctrl+Alt+літера заважають вводити польські й українські літери (AltGr) — програма попередить про це.
+• Оновлення приходять самі: коли нова версія завантажиться, вгорі вікна з’явиться кнопка [[Оновити до …]]. Шаблони й налаштування при оновленні не змінюються. Перевірити вручну — Налаштування → «Про програму».</value></data>
+  <data name="Startup_OtherCopy" xml:space="preserve"><value>Уже працює ще одна копія ChatScripts (з іншої папки). Гарячі клавіші й швидкий пошук могли дістатися їй — закрийте зайву копію: значок у треї → «Вийти».</value></data>
+  <data name="Startup_PaletteFailed" xml:space="preserve"><value>Сполучення швидкого пошуку {0} зайняте іншою програмою. Закрийте її або змініть сполучення в Налаштуваннях.</value></data>
+  <data name="Update_Auto" xml:space="preserve"><value>Оновлення перевіряються й завантажуються автоматично.</value></data>
+  <data name="Update_Button" xml:space="preserve"><value>Оновити до {0}</value></data>
+  <data name="Update_ButtonTip" xml:space="preserve"><value>Нова версія вже завантажена. Програма перезапуститься за кілька секунд, шаблони й налаштування збережуться. Якщо не натискати — оновлення встановиться під час наступного запуску.</value></data>
+  <data name="Update_CheckFailed" xml:space="preserve"><value>Не вдалося перевірити оновлення (немає інтернету?). Програма спробує пізніше.</value></data>
+  <data name="Update_CheckNow" xml:space="preserve"><value>Перевірити оновлення</value></data>
+  <data name="Update_Checking" xml:space="preserve"><value>Перевіряю оновлення…</value></data>
+  <data name="Update_Downloading" xml:space="preserve"><value>Завантажую нову версію…</value></data>
+  <data name="Update_Failed" xml:space="preserve"><value>Не вдалося запустити оновлення. Воно встановиться під час наступного запуску програми.</value></data>
+  <data name="Update_NotSupported" xml:space="preserve"><value>Автооновлення недоступне для цієї копії: воно працює в портативній версії з GitHub (ChatScriptsApp-win-Portable.zip).</value></data>
+  <data name="Update_Ready" xml:space="preserve"><value>Версія {0} завантажена й готова до встановлення.</value></data>
+  <data name="Update_ReadyToast" xml:space="preserve"><value>Доступна нова версія ChatScripts {0}. Натисніть «Оновити» вгорі вікна або просто перезапустіть програму.</value></data>
+  <data name="Update_RestartNow" xml:space="preserve"><value>Перезапустити й оновити</value></data>
+  <data name="Update_UpToDate" xml:space="preserve"><value>У вас остання версія.</value></data>
+  <data name="Startup_RunFromArchive" xml:space="preserve"><value>ChatScripts запущено прямо з архіву, не розпакувавши його. Так шаблони збережуться у тимчасовій папці й можуть зникнути.
+
+Закрийте це вікно, клацніть архів правою кнопкою → «Видобути все…», виберіть папку (наприклад, «Документи\ChatScripts») і запустіть ChatScripts.exe звідти.</value></data>
+  <data name="WebView_Install" xml:space="preserve"><value>Встановити</value></data>
+  <data name="WebView_InstallFailed" xml:space="preserve"><value>Не вдалося встановити компонент (немає інтернету?). Можна працювати й так — або спробувати ще раз.</value></data>
+  <data name="WebView_Installing" xml:space="preserve"><value>Завантажую й встановлюю компонент Microsoft WebView2… Це займе хвилину-дві.</value></data>
+  <data name="WebView_Missing" xml:space="preserve"><value>Зручніший редактор (як у VS Code: пошук, підказки змінних) недоступний — на комп’ютері немає компонента Microsoft WebView2. Встановити його (≈2 МБ завантаження, без прав адміністратора)?</value></data>
+  <data name="Menu_Pin" xml:space="preserve"><value>Закріпити вгорі пошуку</value></data>
+  <data name="Menu_Unpin" xml:space="preserve"><value>Відкріпити</value></data>
+  <data name="Item_Variants_One" xml:space="preserve"><value>{0} варіант</value></data>
+  <data name="Item_Variants_Few" xml:space="preserve"><value>{0} варіанти</value></data>
+  <data name="Item_Variants_Many" xml:space="preserve"><value>{0} варіантів</value></data>
+  <data name="Item_VariantsTip" xml:space="preserve"><value>Варіанти тексту вставляються по черзі, щоб відповіді не повторювалися слово в слово.</value></data>
+  <data name="Var_Variant" xml:space="preserve"><value>Розділювач варіантів тексту</value></data>
+  <data name="Var_VariantMenu" xml:space="preserve"><value>Новий варіант тексту</value></data>
+  <data name="Var_VariantTip" xml:space="preserve"><value>Текст до і після {варіант} — два варіанти одного шаблону; при вставці вони чергуються.</value></data>
+  <data name="Var_Nested" xml:space="preserve"><value>Інший шаблон…</value></data>
+  <data name="Var_NestedTip" xml:space="preserve"><value>На цьому місці при вставці з’явиться текст іншого шаблону (наприклад, підпис).</value></data>
+  <data name="Spell_Marker" xml:space="preserve"><value>Можлива помилка. Правий клік — варіанти виправлення.</value></data>
+  <data name="Spell_NoSuggestions" xml:space="preserve"><value>Немає варіантів</value></data>
+  <data name="Spell_Add" xml:space="preserve"><value>Додати до словника</value></data>
+  <data name="Spell_Ignore" xml:space="preserve"><value>Пропустити</value></data>
+  <data name="Settings_Spelling" xml:space="preserve"><value>Орфографія</value></data>
+  <data name="Settings_SpellCheck" xml:space="preserve"><value>Перевіряти орфографію в редакторі шаблонів</value></data>
+  <data name="Settings_SpellCheckHint" xml:space="preserve"><value>Слова з помилками підкреслюються червоним, правий клік — варіанти виправлення. Використовуються словники Windows, нічого не завантажується.</value></data>
+  <data name="Settings_SpellNotInstalled" xml:space="preserve"><value>немає словника у Windows</value></data>
+  <data name="Settings_SpellMissingHint" xml:space="preserve"><value>Щоб з’явився словник мови: Параметри Windows → Час і мова → Мова та регіон → Додати мову. Потім перезапустіть ChatScripts.</value></data>
+</root>

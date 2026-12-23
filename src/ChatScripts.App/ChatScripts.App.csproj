@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>ChatScripts</AssemblyName>
+    <RootNamespace>ChatScripts.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <NeutralLanguage>uk</NeutralLanguage>
+    <AssemblyTitle>ChatScripts — скрипти для чатів</AssemblyTitle>
+    <Description>Вставлення текстових шаблонів у будь-які поля введення за глобальними гарячими клавішами.</Description>
+    <!-- WFO0003 относится к WinForms-приложениям; здесь DPI задаёт манифест WPF (PerMonitorV2). -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <!-- Свой Main: Velopack должен отработать раньше WPF (установка, обновление, удаление). -->
+    <StartupObject>ChatScripts.App.Program</StartupObject>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms нужен только для значка в трее (NotifyIcon); убираем его пространства имён из implicit usings, чтобы не конфликтовали с WPF. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\tray-active.ico" />
+    <Resource Include="Assets\tray-paused.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Редактор VS Code (Monaco, MIT) — страница для WebView2; только ядро редактора, без языков программирования. -->
+    <Content Include="Editor\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ChatScripts.Core\ChatScripts.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ChatScripts.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <PackageReference Include="Emoji.Wpf" Version="0.3.4" />
+    <PackageReference Include="Velopack" Version="1.2.161" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
+  </ItemGroup>
+
+</Project>

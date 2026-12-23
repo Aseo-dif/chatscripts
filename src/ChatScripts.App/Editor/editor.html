@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<!--
+  Редактор текста шаблона на Monaco (редактор VS Code), внутри WebView2.
+  Оформление (жирный, курсив…) хранится как декорации поверх обычного текста и отслеживает правки сама Monaco.
+  Связь с программой: chrome.webview.postMessage (ready / changed / state / save / escape / spell / spellmenu) и вызовы window.cs.*.
+  Орфографию проверяет программа (словари Windows): страница присылает текст, в ответ получает слова с ошибками.
+  Флаги стилей совпадают с ChatScripts.Core.Formatting.TextStyle: 1 жирный, 2 курсив, 4 подчёркнутый, 8 зачёркнутый, 16 моноширинный.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; worker-src 'self' blob:; font-src 'self' data:; img-src 'self' data:">
+<link rel="stylesheet" href="vs/editor/editor.main.css">
+<style>
+  html, body, #editor { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  .fmt-b { font-weight: 700; }
+  .fmt-i { font-style: italic; }
+  .fmt-u { text-decoration: underline; }
+  .fmt-s { text-decoration: line-through; }
+  .fmt-u.fmt-s { text-decoration: underline line-through; }
+  .fmt-c { font-family: Consolas, "Cascadia Mono", monospace !important; }
+  .variant-line { border-top: 1px dashed var(--variant, #7C5CD6); }
+</style>
+</head>
+<body>
+<div id="editor"></div>
+<script>var require = { paths: { vs: 'vs' } };</script>
+<script src="vs/loader.js"></script>
+<script>
+(function () {
+  const FLAGS = [[1, 'fmt-b'], [2, 'fmt-i'], [4, 'fmt-u'], [8, 'fmt-s'], [16, 'fmt-c']];
+  const post = msg => window.chrome && window.chrome.webview && window.chrome.webview.postMessage(msg);
+  let editor, model, cols = {}, suppress = false;
+  let variantLines, spellOn = false, spellTimer = 0, spellTarget = null, o_spellMessage = '';
+  const VARIANT = /\{\s*варіант\s*\}/gi;
+
+  function offsets(range) {
+    return [model.getOffsetAt(range.getStartPosition()), model.getOffsetAt(range.getEndPosition())];
+  }
+
+  // Флаги оформления для каждого символа текста.
+  function charFlags() {
+    const arr = new Uint8Array(model.getValueLength());
+    for (const [flag] of FLAGS) {
+      for (const r of cols[flag].getRanges()) {
+        const [s, e] = offsets(r);
+        for (let i = s; i < e; i++) arr[i] |= flag;
+      }
+    }
+    return arr;
+  }
+
+  function applyFlags(arr) {
+    for (const [flag, cls] of FLAGS) {
+      const decorations = [];
+      for (let i = 0; i < arr.length;) {
+        if (!(arr[i] & flag)) { i++; continue; }
+        let j = i;
+        while (j < arr.length && (arr[j] & flag)) j++;
+        decorations.push({
+          range: monaco.Range.fromPositions(model.getPositionAt(i), model.getPositionAt(j)),
+          // Набранное сразу после выделенного слова продолжает его оформление, как в Word.
+          options: { inlineClassName: cls, inlineClassNameAffectsLetterSpacing: true, stickiness: monaco.editor.TrackedRangeStickiness.GrowsOnlyWhenTypingAfter }
+        });
+        i = j;
+      }
+      cols[flag].set(decorations);
+    }
+  }
+
+  function runs() {
+    const text = model.getValue(monaco.editor.EndOfLinePreference.CRLF);
+    const arr = charFlags();
+    const result = [];
+    for (let i = 0; i < text.length;) {
+      let j = i;
+      while (j < text.length && arr[j] === arr[i]) j++;
+      result.push({ t: text.substring(i, j), s: arr[i] });
+      i = j;
+    }
+    return result;
+  }
+
+  function notifyChanged() { if (!suppress) post({ type: 'changed', runs: runs() }); }
+
+  // Строка с {варіант} отделяет варианты текста — подчёркиваем это пунктирной линией.
+  function updateVariantLines() {
+    const decorations = [];
+    for (const m of model.findMatches(VARIANT.source, false, true, false, null, false)) {
+      decorations.push({ range: m.range, options: { isWholeLine: true, className: 'variant-line' } });
+    }
+    variantLines.set(decorations);
+  }
+
+  // Проверка орфографии: через 400 мс после последней правки текст уходит в программу.
+  function scheduleSpell(delay) {
+    if (!spellOn) return;
+    clearTimeout(spellTimer);
+    spellTimer = setTimeout(() => post({ type: 'spell', v: model.getVersionId(), text: model.getValue(monaco.editor.EndOfLinePreference.CRLF) }), delay);
+  }
+
+  function selectionFlags() {
+    const sel = editor.getSelection();
+    if (!sel) return 0;
+    const arr = charFlags();
+    let [s, e] = offsets(sel);
+    if (s === e) return s > 0 ? arr[s - 1] : 0;
+    let acc = 31;
+    for (let i = s; i < e; i++) acc &= arr[i];
+    return acc;
+  }
+
+  function notifyState() { post({ type: 'state', flags: selectionFlags() }); }
+
+  function setFlagOnSelection(flag, mode) {
+    const sel = editor.getSelection();
+    if (!sel || sel.isEmpty()) return;
+    const [s, e] = offsets(sel);
+    const arr = charFlags();
+    let all = true;
+    for (let i = s; i < e; i++) if (!(arr[i] & flag)) { all = false; break; }
+    const set = mode === 'clear' ? false : !all;
+    for (let i = s; i < e; i++) arr[i] = set ? (arr[i] | flag) : (arr[i] & ~flag);
+    applyFlags(arr);
+    notifyChanged();
+    notifyState();
+  }
+
+  window.cs = {
+    init: function (o) {
+      const t = o.theme;
+      monaco.editor.defineTheme('chatscripts', {
+        base: t.dark ? 'vs-dark' : 'vs', inherit: true,
+        rules: [
+          { token: 'variable', foreground: t.accent.substring(1), fontStyle: 'bold' },
+          { token: 'prompt', foreground: t.prompt.substring(1), fontStyle: 'bold' },
+          { token: 'nested', foreground: t.accent.substring(1), fontStyle: 'bold italic' },
+          { token: 'variant', foreground: t.variant.substring(1), fontStyle: 'bold' }
+        ],
+        colors: {
+          'editor.background': t.background, 'editor.foreground': t.foreground,
+          'editorCursor.foreground': t.foreground, 'editor.selectionBackground': t.selection,
+          'editor.inactiveSelectionBackground': t.selection, 'editor.lineHighlightBackground': t.background,
+          'editorWidget.background': t.widget, 'editorSuggestWidget.background': t.widget,
+          'editorSuggestWidget.selectedBackground': t.selection, 'scrollbarSlider.background': t.scroll,
+          'editor.findMatchHighlightBackground': t.selection, 'editorError.foreground': t.error
+        }
+      });
+      monaco.editor.setTheme('chatscripts');
+
+      monaco.languages.register({ id: 'chatscript' });
+      monaco.languages.setMonarchTokensProvider('chatscript', {
+        ignoreCase: true,
+        tokenizer: { root: [
+          [/\{\?[^{}\r\n]{1,40}\}/, 'prompt'], [/\{(привітання|дата|час|курсор)\}/, 'variable'],
+          [/\{\s*варіант\s*\}/, 'variant'], [/\{\s*шаблон\s*:[^{}\r\n]{1,200}\}/, 'nested']] }
+      });
+      monaco.languages.registerCompletionItemProvider('chatscript', {
+        triggerCharacters: ['{'],
+        provideCompletionItems: function (m, pos) {
+          const before = m.getLineContent(pos.lineNumber).substring(0, pos.column - 1);
+          const match = before.match(/\{([^{}]*)$/);
+          if (!match) return { suggestions: [] };
+          const range = new monaco.Range(pos.lineNumber, pos.column - match[1].length - 1, pos.lineNumber, pos.column);
+          // {шаблон:… — список других шаблонов.
+          if (/^\s*шаблон\s*:/i.test(match[1])) {
+            return {
+              suggestions: o.templates.map((name, i) => ({
+                label: name, filterText: '{' + match[1].replace(/:.*$/, ':') + name, sortText: String(i).padStart(4, '0'),
+                kind: monaco.languages.CompletionItemKind.Reference, insertText: '{шаблон:' + name + '}', range: range
+              }))
+            };
+          }
+          return {
+            suggestions: o.variables.map((v, i) => ({
+              label: v.label, detail: v.detail, sortText: String(i).padStart(2, '0'),
+              kind: monaco.languages.CompletionItemKind.Variable, insertText: v.insert, range: range,
+              insertTextRules: v.snippet ? monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet : 0,
+              // «{шаблон:» — сразу открыть список шаблонов.
+              command: v.insert.endsWith(':') ? { id: 'editor.action.triggerSuggest', title: '' } : undefined
+            }))
+          };
+        }
+      });
+
+      const text = o.runs.map(r => r.t.replace(/\r?\n/g, '\r\n')).join('');
+      model = monaco.editor.createModel(text, 'chatscript');
+      model.setEOL(monaco.editor.EndOfLineSequence.CRLF);
+      editor = monaco.editor.create(document.getElementById('editor'), {
+        model: model, theme: 'chatscripts', automaticLayout: true, wordWrap: 'on',
+        lineNumbers: 'off', glyphMargin: false, folding: false, lineDecorationsWidth: 10, lineNumbersMinChars: 0,
+        minimap: { enabled: false }, scrollBeyondLastLine: false, renderLineHighlight: 'none',
+        overviewRulerLanes: 0, overviewRulerBorder: false, hideCursorInOverviewRuler: true,
+        scrollbar: { verticalScrollbarSize: 10, horizontal: 'hidden', alwaysConsumeMouseWheel: false },
+        fontFamily: "'Segoe UI', 'Segoe UI Emoji', sans-serif", fontSize: 14, lineHeight: 22, padding: { top: 8, bottom: 8 },
+        wordBasedSuggestions: 'off', quickSuggestions: false, suggestOnTriggerCharacters: true,
+        unicodeHighlight: { ambiguousCharacters: false, invisibleCharacters: false, nonBasicASCII: false },
+        occurrencesHighlight: 'off', selectionHighlight: false, links: false, matchBrackets: 'never',
+        autoClosingBrackets: 'never', autoClosingQuotes: 'never', autoSurround: 'never', autoIndent: 'none',
+        guides: { indentation: false }, stickyScroll: { enabled: false }, insertSpaces: false, detectIndentation: false,
+        renderWhitespace: 'none', fixedOverflowWidgets: true, placeholder: o.placeholder, contextmenu: true
+      });
+      for (const [flag] of FLAGS) cols[flag] = editor.createDecorationsCollection();
+      variantLines = editor.createDecorationsCollection();
+      document.documentElement.style.setProperty('--variant', t.variant);
+      spellOn = !!o.spell;
+      o_spellMessage = o.spellMessage || '';
+
+      // Оформление из сохранённого шаблона — по смещениям в тексте с \r\n.
+      suppress = true;
+      const arr = new Uint8Array(model.getValueLength());
+      let p = 0;
+      for (const r of o.runs) {
+        const len = r.t.replace(/\r?\n/g, '\r\n').length;
+        arr.fill(r.s, p, p + len);
+        p += len;
+      }
+      applyFlags(arr);
+      suppress = false;
+
+      const K = monaco.KeyMod, C = monaco.KeyCode;
+      editor.addCommand(K.CtrlCmd | C.KeyB, () => setFlagOnSelection(1));
+      editor.addCommand(K.CtrlCmd | C.KeyI, () => setFlagOnSelection(2));
+      editor.addCommand(K.CtrlCmd | C.KeyU, () => setFlagOnSelection(4));
+      editor.addCommand(K.CtrlCmd | K.Shift | C.KeyX, () => setFlagOnSelection(8));
+      editor.addCommand(K.CtrlCmd | K.Shift | C.KeyM, () => setFlagOnSelection(16));
+      editor.addCommand(K.CtrlCmd | C.Space, () => window.cs.clear());
+      editor.addCommand(K.CtrlCmd | C.KeyS, () => post({ type: 'save' }));
+      editor.addCommand(K.CtrlCmd | C.Enter, () => post({ type: 'save' }));
+      editor.addCommand(C.Escape, () => post({ type: 'escape' }), '!suggestWidgetVisible && !findWidgetVisible && !editorHasMultipleSelections');
+
+      model.onDidChangeContent(notifyChanged);
+      model.onDidChangeContent(updateVariantLines);
+      model.onDidChangeContent(() => scheduleSpell(400));
+      editor.onDidChangeCursorSelection(notifyState);
+      updateVariantLines();
+      scheduleSpell(0);
+
+      // Правый щелчок по подчёркнутому слову — варианты исправления (меню показывает программа); в остальных местах — меню Monaco.
+      document.getElementById('editor').addEventListener('contextmenu', function (e) {
+        if (!spellOn) return;
+        const target = editor.getTargetAtClientPoint(e.clientX, e.clientY);
+        if (!target || !target.position) return;
+        const marker = monaco.editor.getModelMarkers({ owner: 'spell', resource: model.uri })
+          .find(m => monaco.Range.containsPosition(m, target.position));
+        if (!marker) return;
+        e.preventDefault();
+        e.stopPropagation();
+        spellTarget = new monaco.Range(marker.startLineNumber, marker.startColumn, marker.endLineNumber, marker.endColumn);
+        editor.setSelection(spellTarget);
+        post({ type: 'spellmenu', word: model.getValueInRange(spellTarget) });
+      }, true);
+      if (o.focus) window.cs.focus();
+      post({ type: 'loaded' });
+    },
+    toggle: flag => setFlagOnSelection(flag),
+    clear: () => { for (const [flag] of FLAGS) setFlagOnSelection(flag, 'clear'); },
+    insert: function (text) {
+      editor.focus();
+      const sel = editor.getSelection();
+      editor.executeEdits('chatscripts', [{ range: sel, text: text, forceMoveMarkers: true }]);
+      editor.pushUndoStop();
+    },
+    focus: function () { if (editor) { editor.focus(); } },
+    // Ответ программы: слова с ошибками [смещение, длина] для версии текста v (устаревший ответ пропускаем).
+    spell: function (v, ranges) {
+      if (v !== model.getVersionId()) return;
+      monaco.editor.setModelMarkers(model, 'spell', ranges.map(([s, l]) => {
+        const a = model.getPositionAt(s), b = model.getPositionAt(s + l);
+        return { startLineNumber: a.lineNumber, startColumn: a.column, endLineNumber: b.lineNumber, endColumn: b.column,
+          message: o_spellMessage, severity: monaco.MarkerSeverity.Error };
+      }));
+    },
+    replaceSpell: function (text) {
+      if (!spellTarget) return;
+      editor.executeEdits('spell', [{ range: spellTarget, text: text, forceMoveMarkers: true }]);
+      editor.pushUndoStop();
+      spellTarget = null;
+      editor.focus();
+    },
+    recheck: function () { scheduleSpell(0); }
+  };
+
+  require(['vs/editor/editor.main'], function () { post({ type: 'ready' }); },
+    function (err) { post({ type: 'error', message: String(err && err.message || err) }); });
+})();
+</script>
+</body>
+</html>

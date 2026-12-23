@@ -1,0 +1,7 @@
+* text=auto
+*.png binary
+*.ico binary
+*.ttf binary
+
+# Monaco Editor is a bundled third-party library (MIT) — exclude it from the language statistics.
+src/ChatScripts.App/Editor/vs/** linguist-vendored

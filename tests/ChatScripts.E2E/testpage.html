@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>CS|init</title>
+<style>
+  body { font: 16px "Segoe UI", sans-serif; margin: 16px; background: #f6f3fd; }
+  textarea, #ce { width: 95%; height: 260px; font: 15px Consolas, monospace; border: 2px solid #7c5cd6; border-radius: 8px; padding: 8px; background: #fff; }
+  #ce { overflow: auto; white-space: pre-wrap; }
+  #info { color: #6e6787; margin-top: 8px; }
+</style>
+</head>
+<body>
+<!--
+  Тестовая страница сквозных тестов ChatScripts. Состояние поля передаётся в заголовок окна:
+  CS|<номер состояния>|<позиция курсора>|<encodeURIComponent(текст)>
+  F2 — перейти к следующему исходному состоянию из параметра ?states=[{"text":"…","ss":0,"se":0},…]; F4 — повторить текущее
+-->
+<div id="host"></div>
+<div id="info">ChatScripts E2E — F2: наступний стан</div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('mode') || 'textarea';
+  let states = [];
+  try { states = JSON.parse(params.get('states') || '[]'); } catch (e) { states = []; }
+  if (states.length === 0) states = [{ text: '', ss: 0, se: 0 }];
+  let index = -1;
+  const host = document.getElementById('host');
+  let field;
+  const isCe = mode === 'ce' || mode === 'ceh';
+  if (isCe) {
+    field = document.createElement('div');
+    field.id = 'ce';
+    field.contentEditable = 'true';
+  } else {
+    field = document.createElement('textarea');
+  }
+  host.appendChild(field);
+
+  function value() { return mode === 'ceh' ? field.innerHTML : isCe ? field.innerText : field.value; }
+  function caret() {
+    if (isCe) { const s = getSelection(); return s.rangeCount ? s.getRangeAt(0).startOffset : -1; }
+    return field.selectionStart;
+  }
+  // «|E» в конце — граница: браузер может дописать к заголовку своё (например, «[InPrivate]»).
+  function publish() { document.title = 'CS|' + index + '|' + caret() + '|' + encodeURIComponent(value()) + '|E'; }
+
+  function next() {
+    index = Math.min(index + 1, states.length - 1);
+    const st = states[index];
+    field.focus();
+    if (isCe) {
+      field.textContent = st.text;
+      const range = document.createRange();
+      const node = field.firstChild || field;
+      const len = field.firstChild ? field.firstChild.length : 0;
+      range.setStart(node, Math.min(st.ss, len));
+      range.setEnd(node, Math.min(st.se, len));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+    } else {
+      field.value = st.text;
+      field.setSelectionRange(st.ss, st.se);
+    }
+    publish();
+  }
+
+  // F4 — вернуть фокус и выделение текущего состояния (после активации окна).
+  function refocus() { index = Math.max(index - 1, -1); next(); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'F2') { e.preventDefault(); next(); }
+    if (e.key === 'F4') { e.preventDefault(); refocus(); }
+  });
+  field.addEventListener('input', publish);
+  document.addEventListener('selectionchange', publish);
+  setInterval(publish, 100);
+  window.addEventListener('load', () => { next(); field.focus(); });
+</script>
+</body>
+</html>

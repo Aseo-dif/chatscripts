@@ -31,11 +31,17 @@ ChatScripts — програма для Windows, яка вставляє заг�
 
 - ⌨️ **Глобальні гарячі клавіші** для кожного шаблону — працюють у браузері й будь-якій програмі, навіть коли
   ChatScripts згорнуто в трей. Програма одразу перевіряє, чи не зайняте сполучення Windows, браузером або іншим шаблоном.
-- 🔎 **Швидкий пошук** — `Ctrl+Shift+Space`: введіть кілька літер, `Enter` — і шаблон вставлено.
+- 🔎 **Швидкий пошук** — `Ctrl+Shift+Space`: введіть кілька літер, `Enter` — і шаблон вставлено. Праворуч — повний текст
+  вибраного шаблону, `Ctrl+1…9` — вставити за номером, зірочкою ☆ найчастіші шаблони закріплюються вгорі.
 - ✍️ **Редактор тексту з VS Code**: пошук і заміна, підказки змінних, підсвічування, кілька курсорів.
 - **Оформлення** — жирний, курсив, підкреслений, закреслений, моноширинний. Зберігається в чатах на сайтах, CRM і пошті;
   у прості поля вставляється звичайний текст.
 - 😊 **Кольорові емодзі** з вибором: нещодавні, популярні в переписці, усі групи.
+- 🔀 **Варіанти тексту**: кілька формулювань в одному шаблоні (розділювач `{варіант}`) вставляються по черзі —
+  відповіді не повторюються слово в слово.
+- 🧷 **Шаблон у шаблоні**: `{шаблон:Підпис}` підставляє текст іншого шаблону — змінили підпис один раз, і він оновився всюди.
+- 📝 **Перевірка орфографії** в редакторі: помилки підкреслюються, правий клік — варіанти виправлення. Словники Windows
+  (українська, англійська, польська), нічого не завантажується.
 - 🧩 **Змінні**: `{привітання}` (ранок / день / вечір за годинником), `{дата}`, `{час}`, `{?Ім’я}` — віконце для введення
   імені клієнта перед вставкою, `{курсор}` — куди стане курсор після вставлення.
 - 📁 **Категорії** з перетягуванням, сортування «найчастіші вгорі», лічильник використань.
@@ -80,11 +86,17 @@ The user interface is in Ukrainian.
 
 - ⌨️ **Global hotkeys** per template — work in any browser or app, even when ChatScripts is minimized to the tray.
   Conflicts with Windows, browsers or other templates are detected before saving.
-- 🔎 **Quick search** — `Ctrl+Shift+Space`, type a few letters, press `Enter`.
+- 🔎 **Quick search** — `Ctrl+Shift+Space`, type a few letters, press `Enter`. Full-text preview on the right,
+  `Ctrl+1…9` to paste by number, pin your most used templates to the top with ☆.
 - ✍️ **VS Code editor** (Monaco): find & replace, variable suggestions and highlighting, multiple cursors.
 - **Rich text** — bold, italic, underline, strikethrough, monospace. Kept in rich-text fields (web chats, CRMs, mail);
   plain fields receive plain text.
 - 😊 **Color emoji picker**: recent, popular in support chats, all groups.
+- 🔀 **Text variants**: several wordings in one template (separated by `{варіант}`) are pasted in turn, so replies
+  don’t look copy-pasted.
+- 🧷 **Nested templates**: `{шаблон:Підпис}` inserts another template — edit your signature once, it updates everywhere.
+- 📝 **Spell checking** in the editor with suggestions on right-click, using the Windows dictionaries
+  (Ukrainian, English, Polish) — nothing is downloaded.
 - 🧩 **Variables**: `{привітання}` (greeting by time of day), `{дата}` (date), `{час}` (time), `{?Name}` — a prompt
   for the customer’s name before pasting, `{курсор}` — where the caret goes after pasting.
 - 📁 **Categories** with drag & drop, “most used first” sorting, usage counter.
@@ -130,11 +142,13 @@ request, to download WebView2 from Microsoft). The technical log never contains 
 | **Інтерфейс / UI** | WPF + XAML, MVVM (CommunityToolkit.Mvvm), власні теми у стилі Windows 11 |
 | **Редактор / Editor** | Monaco Editor (JavaScript · HTML · CSS) у Microsoft WebView2 |
 | **Дані / Storage** | SQLite (Microsoft.Data.Sqlite) з міграціями схеми й резервними копіями |
-| **Windows API** | RegisterHotKey, SendInput, Win32 Clipboard, UI Automation |
+| **Windows API** | RegisterHotKey, SendInput, Win32 Clipboard, Windows Spell Checking API, UI Automation |
 | **Оновлення / Updates** | Velopack + GitHub Releases (дельта-пакети) |
 | **Емодзі / Emoji** | Emoji.Wpf |
-| **Тести / Tests** | xUnit (128 модульних та інтеграційних) + наскрізні тести в Chrome / Edge через UI Automation |
+| **Тести / Tests** | xUnit (модульні та інтеграційні) + наскрізні тести в Chrome / Edge через UI Automation |
 | **Збірка / Build** | PowerShell, `dotnet publish`, `vpk` |
+
+Збірка з вихідного коду / Building from source: [docs/BUILD.md](docs/BUILD.md)
 
 Сторонні компоненти / Third-party: Monaco Editor (MIT), Velopack (MIT), Emoji.Wpf (WTFPL), CommunityToolkit.Mvvm (MIT),
 Microsoft WebView2 SDK, Microsoft.Data.Sqlite (MIT).

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Сквозные тесты: запускают собранный ChatScripts.exe, браузеры и отправляют настоящие нажатия через SendInput. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <ApplicationManifest>e2e.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ChatScripts.Core\ChatScripts.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="testpage.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

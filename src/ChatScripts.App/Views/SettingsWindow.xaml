@@ -1,0 +1,277 @@
+<Window x:Class="ChatScripts.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:l="clr-namespace:ChatScripts.App.Localization"
+        xmlns:ui="clr-namespace:ChatScripts.App.Controls"
+        xmlns:vm="clr-namespace:ChatScripts.App.ViewModels"
+        xmlns:conv="clr-namespace:ChatScripts.App.Converters"
+        xmlns:models="clr-namespace:ChatScripts.Core.Models;assembly=ChatScripts.Core"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance vm:SettingsViewModel}"
+        Title="{l:Loc Settings_Title}"
+        Style="{StaticResource AppWindowStyle}"
+        Width="680" Height="760" MinWidth="560" MinHeight="480"
+        ShowInTaskbar="False"
+        AutomationProperties.AutomationId="SettingsWindow">
+
+    <Window.Resources>
+        <conv:EnumEqualsConverter x:Key="EnumEquals" />
+        <conv:EmptyToCollapsedConverter x:Key="EmptyToCollapsed" />
+        <Style x:Key="Row" TargetType="CheckBox" BasedOn="{StaticResource ToggleSwitch}">
+            <Setter Property="Margin" Value="0,6" />
+        </Style>
+        <Style x:Key="DelayBox" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Width" Value="90" />
+            <Setter Property="HorizontalContentAlignment" Value="Right" />
+            <Setter Property="MaxLength" Value="5" />
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,20,16,8">
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="{l:Loc Settings_Title}" Style="{StaticResource TitleText}" Margin="0,0,0,16" />
+
+                <!-- Общие -->
+                <TextBlock Text="{l:Loc Settings_General}" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                    <StackPanel>
+                        <CheckBox Style="{StaticResource Row}" IsChecked="{Binding Autostart}" AutomationProperties.AutomationId="AutostartToggle">
+                            <StackPanel>
+                                <TextBlock Text="{l:Loc Settings_Autostart}" />
+                                <TextBlock Text="{l:Loc Settings_AutostartHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                                <TextBlock Text="{Binding AutostartHint}" Style="{StaticResource CaptionText}" Foreground="{DynamicResource WarningBrush}"
+                                           TextWrapping="Wrap" Visibility="{Binding AutostartHint, Converter={StaticResource EmptyToCollapsed}}" />
+                            </StackPanel>
+                        </CheckBox>
+                        <CheckBox Style="{StaticResource Row}" IsChecked="{Binding StartMinimized}" Content="{l:Loc Settings_StartMinimized}" />
+                        <CheckBox Style="{StaticResource Row}" IsChecked="{Binding CloseToTray}" AutomationProperties.AutomationId="CloseToTrayToggle">
+                            <StackPanel>
+                                <TextBlock Text="{l:Loc Settings_CloseToTray}" />
+                                <TextBlock Text="{l:Loc Settings_CloseToTrayHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
+
+                <!-- Горячие клавиши -->
+                <TextBlock Text="{l:Loc Settings_Hotkeys}" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                    <StackPanel>
+                        <CheckBox Style="{StaticResource Row}" IsChecked="{Binding HotkeysEnabled}" Content="{l:Loc Settings_HotkeysEnabled}"
+                                  AutomationProperties.AutomationId="SettingsHotkeysToggle" />
+                        <Separator Margin="0,8" />
+                        <CheckBox Style="{StaticResource Row}" IsChecked="{Binding PaletteEnabled}" AutomationProperties.AutomationId="PaletteToggle">
+                            <StackPanel>
+                                <TextBlock Text="{l:Loc Settings_Palette}" />
+                                <TextBlock Text="{l:Loc Settings_PaletteHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </CheckBox>
+                        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                            <ui:HotkeyRecorder x:Name="PaletteRecorder" GestureText="{Binding PaletteHotkeyText, Mode=OneWay}"
+                                               RecordingStarted="PaletteRecorder_RecordingStarted" RecordingCompleted="PaletteRecorder_RecordingCompleted"
+                                               AutomationProperties.Name="{l:Loc Settings_Palette}" />
+                            <Button Style="{StaticResource SubtleButton}" Margin="8,0,0,0" Content="{l:Loc Settings_PaletteReset}"
+                                    Command="{Binding ResetPaletteHotkeyCommand}" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding PaletteMessage}" Margin="0,8,0,0" FontSize="13" TextWrapping="Wrap"
+                                   Visibility="{Binding PaletteMessage, Converter={StaticResource EmptyToCollapsed}}">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding PaletteMessageIsError}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <!-- Вставка -->
+                <TextBlock Text="{l:Loc Settings_Insertion}" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                    <StackPanel>
+                        <CheckBox Style="{StaticResource Row}" IsChecked="{Binding RestoreClipboard}" AutomationProperties.AutomationId="RestoreClipboardToggle">
+                            <StackPanel>
+                                <TextBlock Text="{l:Loc Settings_RestoreClipboard}" />
+                                <TextBlock Text="{l:Loc Settings_RestoreClipboardHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </CheckBox>
+                        <Grid Margin="0,10,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{l:Loc Settings_PasteDelay}" />
+                                <TextBlock Text="{l:Loc Settings_PasteDelayHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <TextBox Grid.Column="1" Style="{StaticResource DelayBox}" Text="{Binding PasteDelay, UpdateSourceTrigger=PropertyChanged}"
+                                     LostFocus="Delay_LostFocus" PreviewTextInput="Digits_PreviewTextInput" AutomationProperties.Name="{l:Loc Settings_PasteDelay}" />
+                            <TextBlock Grid.Column="2" Text="{l:Loc Settings_Ms}" Margin="8,0,0,0" VerticalAlignment="Center" Style="{StaticResource CaptionText}" />
+                        </Grid>
+                        <Grid Margin="0,12,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{l:Loc Settings_RestoreDelay}" />
+                                <TextBlock Text="{l:Loc Settings_RestoreDelayHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <TextBox Grid.Column="1" Style="{StaticResource DelayBox}" Text="{Binding RestoreDelay, UpdateSourceTrigger=PropertyChanged}"
+                                     IsEnabled="{Binding RestoreClipboard}" LostFocus="Delay_LostFocus" PreviewTextInput="Digits_PreviewTextInput"
+                                     AutomationProperties.Name="{l:Loc Settings_RestoreDelay}" />
+                            <TextBlock Grid.Column="2" Text="{l:Loc Settings_Ms}" Margin="8,0,0,0" VerticalAlignment="Center" Style="{StaticResource CaptionText}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Орфография в редакторе шаблона -->
+                <TextBlock Text="{l:Loc Settings_Spelling}" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                    <StackPanel>
+                        <CheckBox Style="{StaticResource Row}" IsChecked="{Binding SpellCheckEnabled}" AutomationProperties.AutomationId="SpellCheckToggle">
+                            <StackPanel>
+                                <TextBlock Text="{l:Loc Settings_SpellCheck}" />
+                                <TextBlock Text="{l:Loc Settings_SpellCheckHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </CheckBox>
+                        <ItemsControl ItemsSource="{Binding SpellLanguages}" Margin="0,8,0,0" IsEnabled="{Binding SpellCheckEnabled}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox Content="{Binding Title}" IsChecked="{Binding IsChecked}" IsEnabled="{Binding IsInstalled}" Margin="0,4,20,4" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding SpellMissingHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Visibility="{Binding SpellMissingHint, Converter={StaticResource EmptyToCollapsed}}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Тексты переменной {привітання} -->
+                <TextBlock Text="{l:Loc Settings_Greetings}" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                    <StackPanel>
+                        <TextBlock Text="{l:Loc Settings_GreetingsHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="{l:Loc Settings_GreetingMorning}" VerticalAlignment="Center" />
+                            <TextBox Grid.Column="1" Text="{Binding GreetingMorning, UpdateSourceTrigger=PropertyChanged}" MaxLength="60" Margin="0,4"
+                                     AutomationProperties.Name="{l:Loc Settings_GreetingMorning}" />
+                            <TextBlock Grid.Row="1" Text="{l:Loc Settings_GreetingDay}" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding GreetingDay, UpdateSourceTrigger=PropertyChanged}" MaxLength="60" Margin="0,4"
+                                     AutomationProperties.Name="{l:Loc Settings_GreetingDay}" />
+                            <TextBlock Grid.Row="2" Text="{l:Loc Settings_GreetingEvening}" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding GreetingEvening, UpdateSourceTrigger=PropertyChanged}" MaxLength="60" Margin="0,4"
+                                     AutomationProperties.Name="{l:Loc Settings_GreetingEvening}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Уведомления -->
+                <TextBlock Text="{l:Loc Settings_Notifications}" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                    <StackPanel>
+                        <CheckBox Style="{StaticResource Row}" IsChecked="{Binding NotifyErrors}" Content="{l:Loc Settings_NotifyErrors}" />
+                        <CheckBox Style="{StaticResource Row}" IsChecked="{Binding NotifySuccess}">
+                            <StackPanel>
+                                <TextBlock Text="{l:Loc Settings_NotifySuccess}" />
+                                <TextBlock Text="{l:Loc Settings_NotifySuccessHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </CheckBox>
+                    </StackPanel>
+                </Border>
+
+                <!-- Оформление -->
+                <TextBlock Text="{l:Loc Settings_Appearance}" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                    <StackPanel>
+                        <RadioButton GroupName="Theme" Content="{l:Loc Theme_Lavender}" AutomationProperties.AutomationId="ThemeLavender"
+                                     IsChecked="{Binding Theme, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static models:ThemeKind.Lavender}}" />
+                        <RadioButton GroupName="Theme" Content="{l:Loc Theme_Light}" AutomationProperties.AutomationId="ThemeLight"
+                                     IsChecked="{Binding Theme, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static models:ThemeKind.Light}}" />
+                        <RadioButton GroupName="Theme" Content="{l:Loc Theme_Dark}" AutomationProperties.AutomationId="ThemeDark"
+                                     IsChecked="{Binding Theme, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static models:ThemeKind.Dark}}" />
+                        <RadioButton GroupName="Theme" Content="{l:Loc Theme_System}" AutomationProperties.AutomationId="ThemeSystem"
+                                     IsChecked="{Binding Theme, Converter={StaticResource EnumEquals}, ConverterParameter={x:Static models:ThemeKind.System}}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Данные -->
+                <TextBlock Text="{l:Loc Settings_Data}" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,18">
+                    <StackPanel>
+                        <WrapPanel>
+                            <Button ui:Ui.Icon="&#xEDE1;" Content="{l:Loc Settings_Export}" Command="{Binding ExportCommand}" Margin="0,0,8,8" />
+                            <Button ui:Ui.Icon="&#xE8B5;" Content="{l:Loc Settings_Import}" Command="{Binding ImportCommand}" Margin="0,0,8,8" />
+                        </WrapPanel>
+                        <TextBlock Text="{l:Loc Settings_ExportHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                        <WrapPanel>
+                            <Button ui:Ui.Icon="&#xE74E;" Content="{l:Loc Settings_Backup}" Command="{Binding CreateBackupCommand}" Margin="0,0,8,8" />
+                            <Button ui:Ui.Icon="&#xE777;" Content="{l:Loc Settings_Restore}" Command="{Binding RestoreBackupCommand}" Margin="0,0,8,8" />
+                        </WrapPanel>
+                        <TextBlock Text="{l:Loc Settings_BackupHint}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                        <WrapPanel>
+                            <Button Style="{StaticResource SubtleButton}" ui:Ui.Icon="&#xE838;" Content="{l:Loc Settings_OpenData}" Command="{Binding OpenDataFolderCommand}" Margin="0,0,8,0" />
+                            <Button Style="{StaticResource SubtleButton}" ui:Ui.Icon="&#xE9F9;" Content="{l:Loc Settings_OpenLogs}" Command="{Binding OpenLogsFolderCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- О программе -->
+                <TextBlock Text="{l:Loc Settings_About}" Style="{StaticResource SectionHeader}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="{Binding VersionText}" FontWeight="SemiBold" />
+                        <Grid Margin="0,8,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding UpdateStatusText}" Style="{StaticResource CaptionText}" TextWrapping="Wrap" VerticalAlignment="Center"
+                                       AutomationProperties.AutomationId="UpdateStatus" />
+                            <Button Grid.Column="1" Content="{Binding UpdateActionText}" Command="{Binding UpdateActionCommand}" Margin="12,0,0,0"
+                                    Visibility="{Binding CanUpdate, Converter={StaticResource BoolToVisibility}}" />
+                        </Grid>
+                        <TextBlock Text="{l:Loc Settings_Privacy}" Style="{StaticResource SecondaryText}" Margin="0,6,0,0" />
+                        <TextBlock Style="{StaticResource CaptionText}" Margin="0,8,0,0" TextWrapping="Wrap">
+                            <Run Text="{l:Loc Settings_DataPath}" />
+                            <Run Text="{Binding DataPathText, Mode=OneWay}" />
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource BorderBrush}" Padding="24,12">
+            <Button Style="{StaticResource AccentButton}" Content="{l:Loc Dialog_Done}" MinWidth="120" HorizontalAlignment="Right"
+                    IsCancel="True" AutomationProperties.AutomationId="SettingsDone" />
+        </Border>
+    </Grid>
+</Window>

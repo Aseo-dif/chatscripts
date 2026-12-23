@@ -1,0 +1,38 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Мягкая фиолетовая тема (по умолчанию): лавандовый фон, фиолетовый акцент. -->
+    <Color x:Key="CaptionColor">#F6F3FD</Color>
+    <Color x:Key="CaptionTextColor">#2B2540</Color>
+    <Color x:Key="ShadowColor">#5B3FB3</Color>
+
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F6F3FD" />
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#EEE8FB" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SurfaceHoverBrush" Color="#F4EFFE" />
+    <SolidColorBrush x:Key="SurfacePressedBrush" Color="#EAE2FB" />
+    <SolidColorBrush x:Key="SurfaceSelectedBrush" Color="#E5DBFA" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#E4DCF5" />
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="#D2C6EE" />
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#2B2540" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6E6787" />
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="#9A93B0" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#7C5CD6" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#6D4DC8" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="#5E40B5" />
+    <SolidColorBrush x:Key="AccentForegroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#ECE5FD" />
+    <SolidColorBrush x:Key="AccentSoftForegroundBrush" Color="#5B3FB3" />
+    <SolidColorBrush x:Key="SuccessBrush" Color="#2F9E6E" />
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="#E3F5EC" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#B0701A" />
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="#FBF0DC" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#CC4560" />
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="#FBE5E9" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="InputBorderBrush" Color="#DCD3F0" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#CFC4EA" />
+    <SolidColorBrush x:Key="ToggleOffBrush" Color="#C6BCDD" />
+    <SolidColorBrush x:Key="SnackbarBackgroundBrush" Color="#2F2840" />
+    <SolidColorBrush x:Key="SnackbarForegroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="OverlayBrush" Color="#402B2540" />
+</ResourceDictionary>
