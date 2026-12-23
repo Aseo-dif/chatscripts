@@ -48,7 +48,7 @@ public interface IUpdateService
 public sealed class UpdateService : IUpdateService
 {
     /// <summary>Публичный репозиторий, в релизы которого выкладываются версии (тот же адрес использует build\build.ps1).</summary>
-    public const string RepoUrl = "https://github.com/JustMag1c/chatscripts";
+    public const string RepoUrl = "https://github.com/Aseo-dif/chatscripts";
 
     private static readonly TimeSpan FirstCheckDelay = TimeSpan.FromSeconds(30);
     private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(4);

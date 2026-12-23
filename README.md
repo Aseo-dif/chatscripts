@@ -5,7 +5,7 @@
 **Готові тексти для операторів чатів — за одним натисканням клавіш.**<br>
 **Ready-made replies for chat operators — with a single hotkey.**
 
-[![Завантажити / Download](https://img.shields.io/github/v/release/JustMag1c/chatscripts?label=%D0%97%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B8%D1%82%D0%B8%20%2F%20Download&style=for-the-badge&color=7C5CD6)](https://github.com/JustMag1c/chatscripts/releases/latest)
+[![Завантажити / Download](https://img.shields.io/github/v/release/Aseo-dif/chatscripts?label=%D0%97%D0%B0%D0%B2%D0%B0%D0%BD%D1%82%D0%B0%D0%B6%D0%B8%D1%82%D0%B8%20%2F%20Download&style=for-the-badge&color=7C5CD6)](https://github.com/Aseo-dif/chatscripts/releases/latest)
 
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white)
@@ -53,7 +53,7 @@ ChatScripts — програма для Windows, яка вставляє заг�
 
 ### Встановлення
 
-1. Завантажте **`ChatScriptsApp-win-Portable.zip`** зі сторінки [останнього випуску](https://github.com/JustMag1c/chatscripts/releases/latest).
+1. Завантажте **`ChatScriptsApp-win-Portable.zip`** зі сторінки [останнього випуску](https://github.com/Aseo-dif/chatscripts/releases/latest).
 2. **Розпакуйте** архів (правий клік → «Видобути все…») у будь-яку папку, наприклад `Документи\ChatScripts`.
 3. Запустіть `ChatScripts.exe`. Права адміністратора не потрібні, .NET окремо встановлювати не треба.
 
@@ -107,7 +107,7 @@ The user interface is in Ukrainian.
 
 ### Installation
 
-1. Download **`ChatScriptsApp-win-Portable.zip`** from the [latest release](https://github.com/JustMag1c/chatscripts/releases/latest).
+1. Download **`ChatScriptsApp-win-Portable.zip`** from the [latest release](https://github.com/Aseo-dif/chatscripts/releases/latest).
 2. **Extract** the archive to any folder.
 3. Run `ChatScripts.exe`. No admin rights and no separate .NET installation required.
 

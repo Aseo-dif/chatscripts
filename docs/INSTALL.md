@@ -5,7 +5,7 @@
 
 ## Портативна версія з автооновленням
 
-1. Завантажте `ChatScriptsApp-win-Portable.zip` зі сторінки https://github.com/JustMag1c/chatscripts/releases/latest.
+1. Завантажте `ChatScriptsApp-win-Portable.zip` зі сторінки https://github.com/Aseo-dif/chatscripts/releases/latest.
 2. **Розпакуйте архів**: правий клік → «Видобути все…» → папка, наприклад `Документи\ChatScripts`.
    Якщо запустити програму прямо з архіву, вона попросить спочатку його розпакувати — інакше шаблони зберігалися б
    у тимчасовій папці й могли зникнути.

@@ -40,7 +40,7 @@ if ($LASTEXITCODE -ne 0) { throw 'dotnet publish завершился с оши�
 Step 'Пакет автообновления (Velopack)'
 # Портативный архив и пакеты обновления. С -Publish версия выкладывается в GitHub Releases,
 # и программы у операторов сами её скачивают. Установщик (Setup.exe) не распространяем — только портативную версию.
-$repoUrl = 'https://github.com/JustMag1c/chatscripts'   # тот же адрес — в UpdateService.RepoUrl
+$repoUrl = 'https://github.com/Aseo-dif/chatscripts'   # тот же адрес — в UpdateService.RepoUrl
 $releases = Join-Path $dist 'releases'
 if (-not (Get-Command vpk -ErrorAction SilentlyContinue)) {
     & dotnet tool install -g vpk --version 1.2.161
