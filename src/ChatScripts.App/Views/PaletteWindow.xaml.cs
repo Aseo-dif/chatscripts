@@ -24,7 +24,6 @@ public partial class PaletteWindow : Window
         InitializeComponent();
         _vm = vm;
         DataContext = vm;
-        PreviewBox.Document.PagePadding = new Thickness(0);
         vm.PropertyChanged += OnViewModelChanged;
     }
 
@@ -34,6 +33,7 @@ public partial class PaletteWindow : Window
         var item = _vm.Selected;
         PreviewPane.Visibility = item is null ? Visibility.Hidden : Visibility.Visible;
         RichTextConverter.Fill(PreviewBox.Document, item is null ? [] : TemplateMarkup.GetRuns(item.Content, item.Markup));
+        PreviewBox.Document.PagePadding = new Thickness(0);
         PreviewBox.ScrollToHome();
     }
 

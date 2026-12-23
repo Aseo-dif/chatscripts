@@ -43,6 +43,11 @@ internal static class Program
     private const string TextCaret = "Замовлення №{курсор} готове 📦";
     private const string TextFill = "{?Ім'я}, вітаю! {?Ім'я}";
 
+    // 1.3: варианты по очереди, шаблон в шаблоне, закреплённый шаблон и Ctrl+1 в быстром поиске.
+    private static readonly HotkeyGesture KeyVariants = new(HotkeyModifiers.Control | HotkeyModifiers.Shift, 0x79); // F10
+    private const string TextVariants = "Перший — {шаблон:Підпис}\r\n{варіант}\r\nДругий — {шаблон:Підпис}";
+    private const string TextSignature = "З повагою, Олена";
+
     private static readonly List<(string Name, bool Ok, string Detail)> Results = [];
     private static string _exe = "";
     private static string _dataDir = "";
@@ -322,6 +327,42 @@ internal static class Program
                         Check("Поле {?Ім'я}: значення підставлено (одне питання на два входження)", filled == "Олена, вітаю! Олена", Show(filled));
                         Check("Поле {?Ім'я}: фокус повернувся в браузер", NativeE2E.GetForegroundWindow() == page, "");
                     }
+                }
+
+                // ---------- 1.3: варіанти, шаблон у шаблоні, закріплений шаблон ----------
+                KillTree(browser);
+                browser = StartBrowser(edge, "textarea", [new { text = "", ss = 0, se = 0 }, new { text = "", ss = 0, se = 0 }, new { text = "", ss = 0, se = 0 }]);
+                page = WaitForPage(0);
+                if (page != IntPtr.Zero)
+                {
+                    Refocus(page);
+                    SendHotkey(KeyVariants);
+                    var first = WaitForValue(page, 0, v => v.Length > 0);
+                    Check("Шаблон у шаблоні: текст «Підпис» підставлено", first == "Перший — " + TextSignature, Show(first));
+
+                    NextState(page, 1);
+                    SendHotkey(KeyVariants);
+                    var second = WaitForValue(page, 1, v => v.Length > 0);
+                    Check("Варіанти: наступна вставка — другий варіант", second == "Другий — " + TextSignature, Show(second));
+
+                    NextState(page, 2);
+                    SendHotkey(AppSettings.DefaultPaletteHotkey);
+                    var palette = WaitForElement(app.Id, "PaletteWindow", 4000);
+                    if (palette is not null)
+                    {
+                        Thread.Sleep(400);
+                        Screenshot(palette, Path.Combine(_dataDir, "palette-13.png"));
+                        var preview = palette.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.AutomationIdProperty, "PalettePreview"));
+                        var previewText = preview?.GetCurrentPattern(TextPattern.Pattern) is TextPattern tp ? tp.DocumentRange.GetText(-1) : "";
+                        Check("Швидкий пошук: праворуч повний текст закріпленого шаблону (він перший)", previewText.Contains(TextSignature, StringComparison.Ordinal), Show(previewText));
+                        NativeE2E.Key(0x11, false); // Ctrl+1 — вставити перший рядок
+                        NativeE2E.Key(0x31, false);
+                        NativeE2E.Key(0x31, true);
+                        NativeE2E.Key(0x11, true);
+                        var quick = WaitForValue(page, 2, v => v.Length > 0);
+                        Check("Швидкий пошук: Ctrl+1 вставляє закріплений шаблон", quick == TextSignature, Show(quick));
+                    }
+                    else Check("Швидкий пошук (1.3) відкривається", false, "");
                 }
 
                 KillTree(browser);
@@ -613,6 +654,10 @@ internal static class Program
             repo.InsertTemplate(new Template { Name = "Оформлення", Content = TemplateMarkup.ToPlain(richRuns), Markup = MarkupRich, Hotkey = KeyRich, SortOrder = i++ });
             repo.InsertTemplate(new Template { Name = "Курсор", Content = TextCaret, Hotkey = KeyCaret, SortOrder = i++ });
             repo.InsertTemplate(new Template { Name = "Поле", Content = TextFill, Hotkey = KeyFill, SortOrder = i++ });
+
+            // Версия 1.3: варианты по очереди и шаблон в шаблоне; «Підпис» закреплён — первый в быстром поиске.
+            repo.InsertTemplate(new Template { Name = "Варіанти", Content = TextVariants, Hotkey = KeyVariants, SortOrder = i++ });
+            repo.InsertTemplate(new Template { Name = "Підпис", Content = TextSignature, IsFavorite = true, SortOrder = i++ });
             return;
         }
 
