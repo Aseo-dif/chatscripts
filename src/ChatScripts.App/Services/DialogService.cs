@@ -21,6 +21,9 @@ public interface IDialogService
     bool ShowTemplateEditor(TemplateEditorViewModel vm);
     void ShowSettings();
     void ShowGuide();
+
+    /// <summary>«Що нового» после обновления (немодально).</summary>
+    void ShowWhatsNew(string version, string notes);
     bool ShowImport(ImportViewModel vm);
     (bool Confirmed, Guid? MoveTo) ConfirmDeleteCategory(string name, int count, IReadOnlyList<Category> targets);
     string? PickOpenFile(string filter, string? initialDirectory);
@@ -69,6 +72,28 @@ public sealed class DialogService : IDialogService
     }
 
     /// <summary>Инструкция открывается немодально: её можно читать, параллельно настраивая шаблоны.</summary>
+    public void ShowWhatsNew(string version, string notes)
+    {
+        var window = new WhatsNewWindow(version, notes);
+        window.GuideRequested += (_, _) => ShowGuide();
+        var owner = FindOwner();
+        if (owner is not null)
+        {
+            window.Owner = owner;
+            window.WindowStartupLocation = WindowStartupLocation.CenterOwner;
+        }
+        else
+        {
+            // Программа запущена в трей: окно — по центру экрана и с кнопкой на панели задач, чтобы его не потерять.
+            window.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            window.ShowInTaskbar = true;
+        }
+
+        _theme.Attach(window);
+        window.Show();
+        window.Activate();
+    }
+
     public void ShowGuide()
     {
         if (_guideWindow is { IsLoaded: true })

@@ -14,6 +14,7 @@ using ChatScripts.Core.Hotkeys;
 using ChatScripts.Core.ImportExport;
 using ChatScripts.Core.Logging;
 using ChatScripts.Core.Models;
+using ChatScripts.Core.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Win32;
 
@@ -170,6 +171,22 @@ public partial class App : Application
             else Get<INotificationService>().Notify(NotificationKind.Error, Loc.Get("Update_Failed"), always: true);
         };
         updates.Start();
+
+        ShowWhatsNewIfUpdated(settings, freshDatabase: init.CreatedNew);
+    }
+
+    /// <summary>Первый запуск после обновления — окно «Що нового» (один раз; при новой установке не показывается).</summary>
+    private void ShowWhatsNewIfUpdated(ISettingsService settings, bool freshDatabase)
+    {
+        var current = SettingsViewModel.AppVersion;
+        var lastSeen = settings.Current.LastSeenVersion;
+        if (lastSeen == current) return;
+        settings.Update(s => s.LastSeenVersion = current);
+        if (!WhatsNewPolicy.ShouldShow(lastSeen, current, freshDatabase)) return;
+
+        var notes = Loc.Get(WhatsNewPolicy.NotesKey(current));
+        if (notes.StartsWith('[')) return; // для этой версии описания нет (небольшое исправление)
+        Dispatcher.BeginInvoke(() => Get<IDialogService>().ShowWhatsNew(current, notes), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
     }
 
     private ServiceProvider BuildServices(StartupOptions options, AppPaths paths, Database database)

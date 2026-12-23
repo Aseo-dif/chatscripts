@@ -61,6 +61,9 @@ public sealed class AppSettings
     /// <summary>Языки проверки через пробел — теги Windows, например «uk-UA en-US».</summary>
     public string SpellCheckLanguages { get; set; } = "uk-UA en-US";
 
+    /// <summary>Версия при прошлом запуске — чтобы после обновления один раз показать «Що нового».</summary>
+    public string? LastSeenVersion { get; set; }
+
     public string[] SpellCheckLanguageTags => SpellCheckLanguages.Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
     public AppSettings Clone() => (AppSettings)MemberwiseClone();
@@ -89,6 +92,7 @@ public sealed class AppSettings
         s.GreetingDay = GetText(values, nameof(GreetingDay), s.GreetingDay);
         s.GreetingEvening = GetText(values, nameof(GreetingEvening), s.GreetingEvening);
         s.RecentEmoji = values.TryGetValue(nameof(RecentEmoji), out var re) && re is not null ? re : string.Empty;
+        s.LastSeenVersion = values.TryGetValue(nameof(LastSeenVersion), out var lsv) && !string.IsNullOrWhiteSpace(lsv) ? lsv : null;
         s.SpellCheckEnabled = GetBool(values, nameof(SpellCheckEnabled), s.SpellCheckEnabled);
         s.SpellCheckLanguages = values.TryGetValue(nameof(SpellCheckLanguages), out var sl) && sl is not null ? sl : s.SpellCheckLanguages;
 
@@ -120,6 +124,7 @@ public sealed class AppSettings
         [nameof(GreetingDay)] = GreetingDay,
         [nameof(GreetingEvening)] = GreetingEvening,
         [nameof(RecentEmoji)] = RecentEmoji,
+        [nameof(LastSeenVersion)] = LastSeenVersion,
         [nameof(SpellCheckEnabled)] = Bool(SpellCheckEnabled),
         [nameof(SpellCheckLanguages)] = SpellCheckLanguages,
     };

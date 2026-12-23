@@ -374,8 +374,21 @@ internal static class Program
             Check("Повне завершення: процес вийшов", app.HasExited, "");
             Check("Після виходу всі сполучення звільнено", new[] { KeyA, KeyB, KeyC, KeyD, KeyNew }.All(k => !IsHotkeyTaken(k)), "");
 
+            // Как после обновления с 1.2.3: при запуске один раз появляется «Що нового».
+            SetLastSeenVersion("1.2.3");
             app = StartApp("--minimized");
             WaitUntil(() => IsHotkeyTaken(KeyNew), 8000);
+            var whatsNew = WaitForElement(app.Id, "WhatsNewWindow", 6000);
+            Check("Після оновлення показано вікно «Що нового»", whatsNew is not null, "");
+            if (whatsNew is not null)
+            {
+                Thread.Sleep(500);
+                Screenshot(whatsNew, Path.Combine(_dataDir, "whatsnew.png"));
+                var close = whatsNew.FindFirst(TreeScope.Descendants, new PropertyCondition(AutomationElement.AutomationIdProperty, "WhatsNewClose"));
+                ((InvokePattern)close.GetCurrentPattern(InvokePattern.Pattern)).Invoke();
+                Check("«Що нового» закривається кнопкою «Зрозуміло»", WaitUntil(() => WaitForElement(app.Id, "WhatsNewWindow", 300) is null, 3000), "");
+            }
+
             if (chrome is not null)
             {
                 browser = StartBrowser(chrome, "textarea", [new { text = "", ss = 0, se = 0 }]);
@@ -631,6 +644,15 @@ internal static class Program
 
     // ================= Подготовка данных =================
 
+    /// <summary>Версия, «просмотренная» при прошлом запуске (окно «Що нового» показывается для более новой).</summary>
+    private static void SetLastSeenVersion(string? version)
+    {
+        var settings = new SettingsRepository(new Database(_dataDir, NullLogService.Instance));
+        var s = settings.Load();
+        s.LastSeenVersion = version;
+        settings.Save(s);
+    }
+
     private static void Seed(string dataDir, ThemeKind Theme, bool withSamples)
     {
         var db = new Database(dataDir, NullLogService.Instance);
@@ -641,6 +663,8 @@ internal static class Program
         s.Theme = Theme;
         s.RestoreDelayMs = 500;
         s.TrayHintShown = true;
+        // Иначе программа решит, что это обновление со старой версии, и покажет «Що нового» посреди проверок.
+        s.LastSeenVersion = FileVersionInfo.GetVersionInfo(_exe).ProductVersion?.Split('+')[0];
         settings.Save(s);
 
         if (!withSamples)

@@ -112,3 +112,15 @@ public class ComposerTests
     public void Spelling_matches_word_script_to_language(string tag, string word, bool expected) =>
         Assert.Equal(expected, SpellingText.SameScript(tag, word));
 }
+
+public class WhatsNewPolicyTests
+{
+    [Theory]
+    [InlineData(null, "1.3.0", false, true)]     // обновление с версии, которая ещё не запоминала себя (1.2.x)
+    [InlineData("1.2.3", "1.3.0", false, true)]
+    [InlineData("1.3.0", "1.3.0", false, false)]
+    [InlineData("1.4.0", "1.3.0", false, false)] // откат на старую версию
+    [InlineData(null, "1.3.0", true, false)]     // новая установка — без окна
+    public void Shows_once_after_update(string? lastSeen, string current, bool fresh, bool expected) =>
+        Assert.Equal(expected, ChatScripts.Core.Services.WhatsNewPolicy.ShouldShow(lastSeen, current, fresh));
+}

@@ -78,6 +78,14 @@ internal sealed partial class GuideWindow : Window
 
     private void AddSection(string title, string body)
     {
+        var card = CreateCard(title, body);
+        _anchors.Add(card);
+        _content.Children.Add(card);
+    }
+
+    /// <summary>Карточка раздела: заголовок и текст с пунктами «• » и плашками [[…]] (используется и окном «Що нового»).</summary>
+    internal static Border CreateCard(string title, string body)
+    {
         var card = new Border { Margin = new Thickness(0, 14, 0, 0), Padding = new Thickness(20, 16, 20, 16) };
         card.SetResourceReference(StyleProperty, "Card");
         var panel = new StackPanel();
@@ -108,8 +116,7 @@ internal sealed partial class GuideWindow : Window
         }
 
         card.Child = panel;
-        _anchors.Add(card);
-        _content.Children.Add(card);
+        return card;
     }
 
     /// <summary>[[…]] — плашка (клавиша, переменная, название кнопки), остальное — обычный текст.</summary>
